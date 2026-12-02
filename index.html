@@ -185,12 +185,6 @@ html{scroll-behavior:smooth}
     { name: 'Esmeralda entrelazado', style: 'Pavé', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
     { name: 'Esmeralda cinco piedras', style: 'Cinco piedras', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
     { name: 'Solitario clásico', style: 'Solitario', metal: 'Oro amarillo 18k' },
-    { name: 'Solitario garras pétalo', style: 'Solitario', metal: 'Oro blanco 18k' },
-    { name: 'Halo redondo', style: 'Halo', metal: 'Oro blanco 18k' },
-    { name: 'Halo ovalado', style: 'Halo', metal: 'Oro rosado 18k' },
-    { name: 'Pavé delicado', style: 'Pavé', metal: 'Oro amarillo 18k' },
-    { name: 'Trilogía', style: 'Tres piedras', metal: 'Platino' },
-    { name: 'Milgrain antiguo', style: 'Vintage', metal: 'Oro rosado 18k' },
     { name: 'Argollas de matrimonio', style: 'Argollas', metal: 'Oro 18k' }
   ];
   var RING_CATS = ['Todos', 'Esmeraldas', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Argollas'];
@@ -199,10 +193,7 @@ html{scroll-behavior:smooth}
     { name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares', img: 'assets/img/collar-cadena-fina.jpg' },
     { name: 'Aretes medio aro pavé', material: 'Oro rosado y piedras blancas', cat: 'Aretes', img: 'assets/img/aretes-medio-aro-pave.jpg' },
     { name: 'Anillo esmeralda cinco piedras', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
-    { name: 'Anillo solitario', material: 'Oro 18k', cat: 'Anillos' },
     { name: 'Argollas de matrimonio', material: 'Oro 18k', cat: 'Anillos' },
-    { name: 'Collar gota', material: 'Plata 925', cat: 'Collares' },
-    { name: 'Aretes de perla', material: 'Plata 925 y perla', cat: 'Aretes' },
     { name: 'Pulsera eslabón', material: 'Plata 925', cat: 'Pulseras' }
   ];
   var OBJECTS = [
@@ -227,7 +218,7 @@ html{scroll-behavior:smooth}
       : '<div class="soon" style="aspect-ratio:' + ratio + '">' + SOON + '</div>';
   }
   function render() {
-    document.getElementById('ring-filters').innerHTML = RING_CATS.map(function (c) { return pill(c, c === state.ring); }).join('');
+    document.getElementById('ring-filters').innerHTML = RING_CATS.filter(function (c) { return c === 'Todos' || RINGS.some(function (r) { return r.style === c || r.cat === c; }); }).map(function (c) { return pill(c, c === state.ring); }).join('');
     document.getElementById('rings').innerHTML = RINGS.filter(function (r) {
       return state.ring === 'Todos' || r.style === state.ring || r.cat === state.ring;
     }).map(function (r) {
