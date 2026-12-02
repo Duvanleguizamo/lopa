@@ -206,7 +206,7 @@ html{scroll-behavior:smooth}
   ];
   var OBJECTS = [
     { name: 'Caballo tallado en roca de esmeralda', desc: 'Talla a mano en roca, con cristales de esmeralda y pirita a la vista.', img: 'assets/img/objeto-caballo-esmeralda.jpg' },
-    { name: 'Cristal de esmeralda en matriz', desc: 'Cristal de esmeralda sobre su roca original, con pirita y calcita.' },
+    { name: 'Cristal de esmeralda en matriz', desc: 'Cristal de esmeralda sobre su roca original, con pirita y calcita.', img: 'assets/img/objeto-cristal-esmeralda.jpg', credit: 'Foto de referencia: Juanichel esmeraldas' },
     { name: 'Esmeralda en bruto', desc: 'Piedras sin tallar, tal como salen de la roca. Ideales para colección.' },
     { name: 'Tallas por encargo', desc: 'Figuras en roca de esmeralda hechas a tu gusto: animales, esferas y más.' }
   ];
@@ -238,7 +238,7 @@ html{scroll-behavior:smooth}
     document.getElementById('objects').innerHTML = OBJECTS.map(function (o) {
       return '<article style="display:flex;flex-direction:column;gap:12px">' + photo(o, '4 / 5', '') +
         '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(o.name) + '</h3><span style="font-size:11px;letter-spacing:.12em;color:#E3C58C;white-space:nowrap;border:1px solid #4A453D;border-radius:999px;padding:4px 10px">PIEZA ÚNICA</span></div>' +
-        '<p style="margin:0;font-size:14px;line-height:1.6;color:#A49C8E">' + esc(o.desc) + '</p>' +
+        '<p style="margin:0;font-size:14px;line-height:1.6;color:#A49C8E">' + esc(o.desc) + '</p>' + (o.credit ? '<p style="margin:-4px 0 0;font-size:11px;color:#6F695E">' + esc(o.credit) + '</p>' : '') +
         '<a href="' + wa(o.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Consultar</a></article>';
     }).join('');
     document.getElementById('collections').innerHTML = CATS.slice(1).map(function (n) {
