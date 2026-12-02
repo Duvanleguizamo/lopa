@@ -62,23 +62,44 @@ html{scroll-behavior:smooth}
 .btn-gold:hover{color:#12110F;background:#F0D49E}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid #3A352D;border-radius:50%;background:transparent;color:#EDE7DC;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .menu-btn svg{width:20px;height:20px}
+#mnav{position:fixed;inset:0;z-index:200;background:#12110F;display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;font-family:Inter,system-ui,sans-serif;color:#EDE7DC}
+#mnav.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mn-top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #2A2722}
+.mn-x{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#EDE7DC;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mn-x svg{width:24px;height:24px}
+.mn-cita{font-size:15px;color:#E3C58C;display:flex;align-items:center;gap:10px}
+.mn-cita svg{width:22px;height:22px}
+.mn-body{flex:1;overflow-y:auto;padding:14px 0}
+.mn-item{width:100%;display:flex;align-items:center;justify-content:space-between;padding:17px 28px;font-size:19px;color:#EDE7DC;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+.mn-item svg{width:18px;height:18px;color:#8F887B;transition:transform .25s}
+.mn-item.mn-gold{color:#E3C58C}
+.mn-grp.open>.mn-item svg{transform:rotate(90deg)}
+.mn-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.mn-grp.open .mn-sub{grid-template-rows:1fr}
+.mn-sub>div{overflow:hidden}
+.mn-sub a{display:block;padding:11px 28px 11px 44px;font-size:16px;color:#A49C8E}
+.mn-sub a:last-child{margin-bottom:8px}
+.mn-foot{background:#1A1815;border-top:1px solid #2A2722;padding:26px 24px 34px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.mn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;background:#25D366;color:#fff;font-weight:600;font-size:15px;padding:15px;border-radius:999px}
+.mn-wa svg{width:20px;height:20px}
+.mn-foot small{color:#8F887B;font-size:12px;letter-spacing:.2em}
+body.mn-lock{overflow:hidden}body.mn-lock .lopa-wa{display:none}
 @media (max-width:700px){
-header{position:relative;padding:20px 20px!important;flex-wrap:nowrap!important}
+header{padding:20px 20px!important;flex-wrap:nowrap!important}
 header .cta-top{padding:10px 16px!important;font-size:13px!important;margin-left:auto}
 .menu-btn{display:inline-flex}
-header nav{display:none!important;position:absolute;top:100%;left:12px;right:12px;z-index:50;flex-direction:column;gap:0!important;background:#1A1815;border:1px solid #2E2A24;border-radius:16px;padding:8px 0;box-shadow:0 20px 40px rgba(0,0,0,.5)}
-header.open nav{display:flex!important}
-header nav a{padding:14px 22px;font-size:16px!important;border-bottom:1px solid #26231E}
-header nav a:last-child{border-bottom:0}
+header nav{display:none!important}
 section h2{font-size:38px!important}}
+@media (min-width:701px){#mnav{display:none}}
 </style>
 </head>
 <body>
+<div id="mnav" role="dialog" aria-modal="true" aria-label="Menú"><div class="mn-top"><button type="button" class="mn-x" aria-label="Cerrar menú" onclick="lopaMenu(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="#contacto" class="mn-cita">Agendar cita<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div><nav class="mn-body"><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Anillos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#anillos" data-ring="Todos">Todos los anillos</a><a href="#anillos" data-ring="Esmeraldas">Esmeraldas</a><a href="#anillos" data-ring="Solitario">Solitario</a><a href="#anillos" data-ring="Pavé">Pavé</a><a href="#anillos" data-ring="Argollas">Argollas de matrimonio</a></div></div></div><a href="disena-tu-anillo.html" class="mn-item mn-gold">Diseña tu anillo</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Joyería<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#destacados" data-pcat="Collares">Collares</a><a href="#destacados" data-pcat="Pulseras">Pulseras</a><a href="#destacados" data-pcat="Anillos">Anillos</a><a href="#destacados" data-pcat="Aretes">Aretes</a><a href="#destacados" data-pcat="Todo">Ver todos los coleccionables</a></div></div></div><a href="#objetos" class="mn-item">Objetos de esmeralda</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Sobre nosotros<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#taller">Nuestro taller</a><a href="#contacto">Contacto</a></div></div></div></nav><div class="mn-foot"><a href="#contacto" data-wa="" class="mn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a><small>LOPA · JEWELRY &amp; OBJECTS</small></div></div>
 <div style="font-family: Inter, system-ui, sans-serif; color: #EDE7DC; background: #12110F; min-height: 100vh">
 
 <header style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#inicio" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; letter-spacing: 0.12em; color: #EDE7DC">LOPA</a>
-<nav onclick="if(event.target.tagName==='A'){var h=this.parentNode;h.classList.remove('open');var b=h.querySelector('.menu-btn');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;><path d=&quot;M4 7h16M4 12h16M4 17h16&quot;/></svg>'}" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; letter-spacing: 0.04em">
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; letter-spacing: 0.04em">
 <a href="#colecciones" style="color: #CFC7B8">Colecciones</a>
 <a href="#anillos" style="color: #CFC7B8">Anillos</a>
 <a href="#objetos" style="color: #CFC7B8">Objetos</a>
@@ -88,7 +109,7 @@ section h2{font-size:38px!important}}
 <a href="#contacto" style="color: #CFC7B8">Contacto</a>
 </nav>
 <a class="cta-top" href="#contacto" style="border: 1px solid #E3C58C; padding: 12px 22px; font-size: 14px; border-radius: 999px; min-height: 20px">Agendar cita</a>
-<button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" onclick="var h=this.parentNode,o=h.classList.toggle('open');this.setAttribute('aria-expanded',o);this.innerHTML=o?'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;><path d=&quot;M6 6l12 12M18 6L6 18&quot;/></svg>':'<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;><path d=&quot;M4 7h16M4 12h16M4 17h16&quot;/></svg>'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button type="button" class="menu-btn" aria-label="Abrir menú" aria-controls="mnav" aria-expanded="false" onclick="lopaMenu(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <section id="inicio" style="position: relative; overflow: hidden; padding: 16px 24px 88px; display: flex; flex-direction: column; align-items: center; text-align: center; background: radial-gradient(circle at 50% 36%, #2B2416 0%, #12110F 58%)">
@@ -280,6 +301,19 @@ section h2{font-size:38px!important}}
   document.getElementById('collections').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-cat]'); if (a) { state.cat = a.getAttribute('data-cat'); render(); }
   });
+  window.lopaMenu = function (o) {
+    var m = document.getElementById('mnav'); m.classList.toggle('open', o); document.body.classList.toggle('mn-lock', o);
+    document.querySelector('.menu-btn').setAttribute('aria-expanded', o);
+  };
+  document.getElementById('mnav').addEventListener('click', function (e) {
+    var g = e.target.closest('.mn-grp > .mn-item');
+    if (g) { var o = g.parentNode.classList.toggle('open'); g.setAttribute('aria-expanded', o); return; }
+    var a = e.target.closest('a'); if (!a) return;
+    if (a.hasAttribute('data-ring')) { state.ring = a.getAttribute('data-ring'); render(); }
+    if (a.hasAttribute('data-pcat')) { state.cat = a.getAttribute('data-pcat'); render(); }
+    if (!a.hasAttribute('data-wa') || a.getAttribute('href').charAt(0) === '#') lopaMenu(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lopaMenu(false); });
   render();
 })();
 </script>
