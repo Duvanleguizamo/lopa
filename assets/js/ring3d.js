@@ -15,10 +15,10 @@ const SHAPE_PATHS = {
 };
 const METAL_COLORS = { blanco: 0xdfe2e6, platino: 0xcfd4da, amarillo: 0xf0c76a, rosa: 0xf0ae94 };
 const STONE_LOOK = {
-  natural: { color: 0xffffff, att: 0xffffff, transmission: 1, ior: 2.42, dispersion: 6, rough: 0 },
-  lab: { color: 0xffffff, att: 0xffffff, transmission: 1, ior: 2.42, dispersion: 6, rough: 0 },
-  esmeralda: { color: 0x2fbf73, att: 0x0b6e3a, transmission: 0.85, ior: 1.58, dispersion: 0, rough: 0.02 },
-  zafiro: { color: 0x4a7be0, att: 0x14347f, transmission: 0.85, ior: 1.77, dispersion: 0, rough: 0.02 }
+  natural: { color: 0xffffff, emissive: 0xd8d8d8 },
+  lab: { color: 0xffffff, emissive: 0xd8d8d8 },
+  esmeralda: { color: 0x2cc276, emissive: 0x0b7a3f },
+  zafiro: { color: 0x5b8cff, emissive: 0x1f46b0 }
 };
 
 /* ---------- outline sampling from the SVG path (in the browser) ---------- */
@@ -53,9 +53,9 @@ function gemGeometry(shape, size) {
   const D = size;
   const ring = (scale, y) => o.map(([x, z]) => new THREE.Vector3(z * D * scale, y, x * D * scale));
   const gTop = ring(1, 0.025 * D), gBot = ring(1, -0.025 * D);
-  const crownMid = ring(0.8, 0.10 * D), table = ring(0.56, 0.16 * D);
+  const crownMid = ring(0.8, 0.10 * D), table = ring(0.5, 0.16 * D);
   const pavMid = ring(0.55, -0.24 * D);
-  const apex = new THREE.Vector3(0, -0.43 * D, 0), tc = new THREE.Vector3(0, 0.16 * D, 0);
+  const apex = new THREE.Vector3(0, -0.43 * D, 0), tc = new THREE.Vector3(0, 0.185 * D, 0);
   const pos = [];
   const tri = (a, b, c) => pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
   const quad = (a, b, c, d) => { tri(a, b, c); tri(a, c, d); };
@@ -71,6 +71,11 @@ function gemGeometry(shape, size) {
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  let mx = 0, mz = 0;
+  for (let i = 0; i < pos.length; i += 3) { mx = Math.max(mx, Math.abs(pos[i])); mz = Math.max(mz, Math.abs(pos[i + 2])); }
+  const uv = [];
+  for (let i = 0; i < pos.length; i += 3) uv.push(0.5 + pos[i] / (2 * mx), 0.5 - pos[i + 2] / (2 * mz));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.computeVertexNormals();
   return g;
 }
@@ -88,13 +93,27 @@ export function createRing3D(container) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
 
+  // high-contrast "studio" for the stones: dark room with bright softboxes -> sparkle
+  const studio = new THREE.Scene();
+  studio.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ color: 0x4a4a52, side: THREE.BackSide })));
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 26; i++) {
+    const th = rnd() * Math.PI * 2, ph = Math.acos(1 - 2 * rnd()), r = 40;
+    const w = 6 + rnd() * 16, h = 4 + rnd() * 12;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: i % 4 === 0 ? 0xfff0d8 : (i % 5 === 0 ? 0xdde8ff : 0xffffff) }));
+    m.position.set(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)); m.lookAt(0, 0, 0); studio.add(m);
+  }
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  top.position.set(0, 42, 0); top.lookAt(0, 0, 0); studio.add(top);
+  const studioEnv = pmrem.fromScene(studio, 0.0).texture;
+
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
-  camera.position.set(52, 30, 26);
+  camera.position.set(0, 40, 38);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 2.5, 0);
+  controls.target.set(0, 0, 0);
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
   controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
-  controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.55;
+  controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.35;
 
   let resumeT;
   controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeT); });
@@ -108,14 +127,14 @@ export function createRing3D(container) {
   const sc = document.createElement('canvas'); sc.width = sc.height = 128;
   const sx = sc.getContext('2d'); const gr = sx.createRadialGradient(64, 64, 4, 64, 64, 64);
   gr.addColorStop(0, 'rgba(60,45,30,.35)'); gr.addColorStop(1, 'rgba(60,45,30,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -12.2; scene.add(shadow);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(34, 30), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -4.02; scene.add(shadow);
 
   const group = new THREE.Group(); scene.add(group);
+  const FLOOR = -4;
   const metalMat = new THREE.MeshPhysicalMaterial({ color: METAL_COLORS.blanco, metalness: 1, roughness: 0.13, clearcoat: 0.4, clearcoatRoughness: 0.08, envMapIntensity: 1.25 });
-  const accentMat = new THREE.MeshPhysicalMaterial({ color: 0xf4f8ff, metalness: 0.15, roughness: 0.02, transmission: 0.55, ior: 2.42, thickness: 0.5, envMapIntensity: 3.4, specularIntensity: 1, clearcoat: 1, flatShading: true });
-  const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transmission: 1, ior: 2.42, thickness: 3, envMapIntensity: 3.6, specularIntensity: 1, flatShading: true, attenuationDistance: 2.5 });
-  if ('dispersion' in stoneMat) stoneMat.dispersion = 6;
+  const accentMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, emissive: 0xd0d0d0, emissiveIntensity: 0.6, metalness: 0.1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.0, flatShading: true });
+  const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, emissive: 0xd8d8d8, emissiveIntensity: 0.62, metalness: 0.1, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.0, iridescence: 0.3, flatShading: true });
 
   // band: rounded profile lathed around Y, then turned so the finger axis is X
   const R_IN = 8.6, THICK = 1.55, WIDTH = 2.1;
@@ -163,16 +182,17 @@ export function createRing3D(container) {
     group.add(seat);
   }
   const smallGemGeo = gemGeometry('redondo', 1);
+  const tex = new THREE.TextureLoader().load(new URL('../img/piedras/diamante-textura.jpg', import.meta.url).href, () => {});
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  stoneMat.map = tex; stoneMat.emissiveMap = tex; accentMat.map = tex; accentMat.emissiveMap = tex;
+  stoneMat.envMap = studioEnv; accentMat.envMap = studioEnv;
 
   function build(o) {
     clearGroup();
     group.add(band);
     metalMat.color.setHex(METAL_COLORS[o.metal] || METAL_COLORS.blanco);
     const look = STONE_LOOK[o.stone] || STONE_LOOK.natural;
-    stoneMat.color.setHex(look.color); stoneMat.transmission = look.transmission; stoneMat.ior = look.ior;
-    stoneMat.attenuationColor.setHex(look.att); stoneMat.roughness = look.rough;
-    if ('dispersion' in stoneMat) stoneMat.dispersion = look.dispersion;
-    stoneMat.needsUpdate = true;
+    stoneMat.color.setHex(look.color); stoneMat.emissive.setHex(look.emissive); stoneMat.needsUpdate = true;
 
     const D = 6.5 * Math.cbrt(o.carat || 1);           // stone width in mm
     const topY = R_IN + THICK;                           // outer top of band
@@ -250,7 +270,7 @@ export function createRing3D(container) {
         const t = side * 0.34, r = topY + 1.4;
         const nrm = new THREE.Vector3(0, Math.cos(t), Math.sin(t)).lerp(new THREE.Vector3(0, 1, 0), 0.55).normalize();
         const g = new THREE.Mesh(gemGeometry('redondo', sd), stoneMat.clone());
-        g.material.color.setHex(0xffffff); g.material.attenuationColor.setHex(0xffffff); g.material.transmission = 1; g.material.ior = 2.42;
+        g.material.color.setHex(0xffffff); g.material.emissive.setHex(0xd8d8d8);
         g.position.set(0, Math.cos(t) * (r + 1.2), Math.sin(t) * (r + 1.2));
         g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), nrm); group.add(g);
         const base = new THREE.Mesh(new THREE.CylinderGeometry(sd * 0.36, sd * 0.2, 1.4, 24), metalMat);
@@ -263,7 +283,17 @@ export function createRing3D(container) {
         }
       }
     }
-    group.position.y = -2.2;
+    // lay the ring down: band almost flat on the table, stone tilted up towards the viewer
+    const S = new THREE.Vector3(0, 0.31, 0.95).normalize();          // where the stone points
+    const A = new THREE.Vector3(0, 0.95, -0.31).normalize();         // finger axis (perpendicular to S)
+    const Z = new THREE.Vector3().crossVectors(A, S);
+    group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(A, S, Z));
+    group.position.set(0, 0, 0);
+    group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(group);
+    group.position.y = FLOOR - box.min.y;
+    group.position.z = -(box.min.z + box.max.z) / 2;
+    group.position.x = -(box.min.x + box.max.x) / 2;
   }
 
   function resize() {
