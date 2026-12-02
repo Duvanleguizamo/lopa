@@ -59,6 +59,10 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 .range input[type=range]::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#FFFFFF;border:1px solid #C9CED4;cursor:grab}
 .range input[type=range]::-webkit-slider-runnable-track{background:none}
 .range input[type=range]::-moz-range-track{background:none}
+.range input[type=range]:focus{outline:none}
+.range input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(27,81,57,.35)}
+.range input[data-end=min]{z-index:2}
+.range input[data-end=max]{z-index:3}
 .minmax{display:flex;align-items:center;gap:12px;margin-top:14px}
 .minmax label{flex:1;display:flex;align-items:center;border:1px solid #D4D8DD;border-radius:6px;height:42px;padding:0 12px;font-size:14px;gap:6px}
 .minmax input{border:0;outline:0;width:100%;font-size:14px;background:none}
@@ -277,7 +281,14 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
       h += '<div class="fgroup"><h3>Forma de la piedra</h3><div class="tiles">' + shapesTiles(f.shape, 'shape1') + '</div>' + moreBtn() + '</div>';
       h += '</div>';
     }
-    h += '<div class="bar"><span class="count">' + list.length + ' monturas</span>' + sortSel(f.sort) + '</div><div class="grid">';
+    return h + '<div id="results">' + results1() + '</div>';
+  }
+  function results1() {
+    var f = st.f1;
+    var list = SETTINGS.map(function (s) { return { s: s, p: settingPrice(s, f.metal) }; }).filter(function (x) {
+      return (!f.styles.length || f.styles.indexOf(x.s.style) >= 0) && (f.min == null || x.p >= f.min) && (f.max == null || x.p <= f.max);
+    }).sort(function (a, b) { return f.sort === 'asc' ? a.p - b.p : b.p - a.p; });
+    var h = '<div class="bar"><span class="count">' + list.length + ' monturas</span>' + sortSel(f.sort) + '</div><div class="grid">';
     h += list.length ? list.map(function (x) {
       var on = st.setting && st.setting.id === x.s.id;
       return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-setting="' + x.s.id + '"><span class="pic">' + ringSVG(x.s.style, f.metal, 'natural', f.shape, 0.6, 190) + '</span><span class="body"><span class="name">' + x.s.name + '</span><span class="meta">' + x.s.style + ' · ' + find(METALS, f.metal).name + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta montura') + '</span></span></button>';
@@ -301,7 +312,15 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
       h += '<div class="fgroup"><h3>Forma</h3><div class="tiles">' + shapesTiles(f.shape, 'shape2') + '</div>' + moreBtn() + '</div>';
       h += '</div>';
     }
-    h += '<div class="bar"><span class="count">' + list.length + ' piedras · ' + stone.name + ' ' + shape.name.toLowerCase() + '</span>' + sortSel(f.sort) + '</div><div class="grid">';
+    return h + '<div id="results">' + results2() + '</div>';
+  }
+  function results2() {
+    var f = st.f2;
+    var list = CARATS.map(function (c, i) { return { c: c, p: gemPrice(f.stone, c), g: GRADES[i % GRADES.length] }; }).filter(function (x) {
+      return (f.min == null || x.p >= f.min) && (f.max == null || x.p <= f.max);
+    }).sort(function (a, b) { return f.sort === 'asc' ? a.p - b.p : b.p - a.p; });
+    var stone = find(STONES, f.stone), shape = find(SHAPES, f.shape);
+    var h = '<div class="bar"><span class="count">' + list.length + ' piedras · ' + stone.name + ' ' + shape.name.toLowerCase() + '</span>' + sortSel(f.sort) + '</div><div class="grid">';
     var metal = st.f1.metal, style = st.setting ? st.setting.style : 'Solitario';
     h += list.length ? list.map(function (x) {
       var on = st.gem && st.gem.stone === f.stone && st.gem.shape === f.shape && st.gem.carat === x.c;
@@ -330,6 +349,10 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
   }
 
   /* ---------- shared bits ---------- */
+  function activeCount() {
+    if (st.step === 1) return st.f1.styles.length + (st.f1.min != null || st.f1.max != null ? 1 : 0);
+    return (st.f2.min != null || st.f2.max != null) ? 1 : 0;
+  }
   function toggle(n) {
     return '<div class="ftoggle"><button type="button" data-toggle="1">' + (st.showFilters ? '︿ Ocultar filtros' : '﹀ Mostrar filtros') + ' (' + n + ')</button></div>';
   }
@@ -387,11 +410,22 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (t.dataset.r) {
-      setRange(t.dataset.r, t.dataset.end, Number(t.value));
-      var focusEnd = t.dataset.end, key = t.dataset.r;
-      render();
-      var again = document.querySelector('input[data-r="' + key + '"][data-end="' + focusEnd + '"]');
-      if (again) again.focus();
+      var key = t.dataset.r, f = key === 'p1' ? st.f1 : st.f2;
+      var lo = Number(t.min), hi = Number(t.max);
+      var other = document.querySelector('input[data-r="' + key + '"][data-end="' + (t.dataset.end === 'min' ? 'max' : 'min') + '"]');
+      var v = Number(t.value), ov = Number(other.value);
+      if (t.dataset.end === 'min' && v > ov) { v = ov; t.value = v; }
+      if (t.dataset.end === 'max' && v < ov) { v = ov; t.value = v; }
+      setRange(key, t.dataset.end, v);
+      var a = f.min == null ? lo : f.min, b = f.max == null ? hi : f.max;
+      var fill = t.parentNode.querySelector('.fill');
+      fill.style.left = 'calc(12px + (100% - 24px) * ' + ((a - lo) / (hi - lo)) + ')';
+      fill.style.right = 'calc(12px + (100% - 24px) * ' + (1 - (b - lo) / (hi - lo)) + ')';
+      document.querySelector('input[data-n="' + key + '"][data-end="min"]').value = num(a);
+      document.querySelector('input[data-n="' + key + '"][data-end="max"]').value = num(b);
+      $('results').innerHTML = st.step === 1 ? results1() : results2();
+      var tg = document.querySelector('[data-toggle]');
+      if (tg) tg.textContent = '︿ Ocultar filtros (' + activeCount() + ')';
     }
     if (t.id === 'engraving') {
       st.engraving = t.value;
