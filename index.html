@@ -44,14 +44,19 @@ html{scroll-behavior:smooth}
 .pill{background:transparent;color:#CFC7B8;border:1px solid #4A453D;padding:10px 18px;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
 .pill.on{background:#E3C58C;color:#12110F;border-color:#E3C58C}
 .btn-line{border:1px solid #4A453D;color:#EDE7DC;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cat-card{background:#FFFFFF;display:flex;flex-direction:column;align-items:center;padding:0 24px 22px;gap:6px;transition:box-shadow .25s ease}
-.cat-card:hover{box-shadow:0 10px 28px rgba(20,30,40,.12)}
-.cat-pic{width:100%;aspect-ratio:1.15/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cat-pic img{max-width:86%;max-height:92%;object-fit:contain;mix-blend-mode:multiply}
-.cat-soon{display:flex;flex-direction:column;align-items:center;gap:10px;color:#8F887B;font-size:12px}
-.cat-name{font:700 13px Lato,Inter,system-ui,sans-serif;letter-spacing:.02em;color:#1D3B44}
-@media (max-width:800px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cat-card{display:flex;flex-direction:column;align-items:center;gap:16px;color:#EDE7DC}
+.cat-pic{position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#FBF8F2 0%,#EFE7D9 70%,#E3D7C3 100%);box-shadow:0 0 0 1px rgba(227,197,140,.35),0 18px 40px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.cat-pic::after{content:"";position:absolute;inset:8px;border-radius:999px 999px 10px 10px;border:1px solid rgba(201,161,92,.45);pointer-events:none}
+.cat-pic img{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cat-pic img.full{width:100%;height:100%;object-fit:cover}
+.cat-card:hover .cat-pic{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(227,197,140,.7),0 26px 50px rgba(0,0,0,.55)}
+.cat-card:hover .cat-pic img{transform:scale(1.06)}
+.cat-soon{display:flex;flex-direction:column;align-items:center;gap:10px;color:#8A7A5C;font-size:12px;letter-spacing:.04em}
+.cat-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;letter-spacing:.04em;color:#EDE7DC}
+.cat-go{margin-top:-10px;font-size:11px;letter-spacing:.24em;color:#E3C58C;opacity:.8;transition:opacity .3s,letter-spacing .3s}
+.cat-card:hover .cat-go{opacity:1;letter-spacing:.3em}
+@media (max-width:800px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cat-name{font-size:22px}}
 .soon{border-radius:10px;background:#1A1815;border:1px solid #2A2722;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8F887B;font-size:13px;letter-spacing:.04em}
 .btn-gold{background:#E3C58C;color:#12110F;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px;font-weight:600}
 .btn-gold:hover{color:#12110F;background:#F0D49E}
@@ -103,8 +108,9 @@ html{scroll-behavior:smooth}
 <a href="#anillos" class="up" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.3em; color: #8F887B; animation-delay: 4.2s">DESLIZA<span style="width: 1px; height: 40px; background: linear-gradient(#E3C58C, rgba(227,197,140,0))"></span></a>
 </section>
 
-<section id="colecciones" aria-label="Categorías" style="background: #F6F7F9">
-<div id="collections" class="cats" style="max-width: 1400px; margin: 0 auto; padding: 24px 20px"></div>
+<section id="colecciones" aria-label="Categorías" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 40px">
+<div style="display: flex; align-items: center; gap: 18px; margin-bottom: 30px"><span style="flex: 1; height: 1px; background: linear-gradient(90deg, rgba(227,197,140,0), #4A453D)"></span><span style="font-size: 12px; letter-spacing: 0.32em; color: #E3C58C">COLECCIONES</span><span style="flex: 1; height: 1px; background: linear-gradient(90deg, #4A453D, rgba(227,197,140,0))"></span></div>
+<div id="collections" class="cats"></div>
 </section>
 
 <section id="anillos" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
@@ -240,8 +246,8 @@ html{scroll-behavior:smooth}
         '<a href="' + wa(o.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Consultar</a></article>';
     }).join('');
     document.getElementById('collections').innerHTML = ['Collares', 'Pulseras', 'Anillos', 'Aretes'].map(function (n) {
-      var src = CAT_PICS[n] || COVERS[n]; var pic = src ? '<img src="' + src + '" alt="" loading="lazy">' : '<span class="cat-soon">' + SOON + '</span>';
-      return '<a href="#destacados" data-cat="' + n + '" class="cat-card"><span class="cat-pic">' + pic + '</span><span class="cat-name">' + n.toUpperCase() + '</span></a>';
+      var src = CAT_PICS[n] || COVERS[n]; var pic = src ? '<img src="' + src + '" alt="" loading="lazy"' + (n === 'Collares' ? ' class="full"' : '') + '>' : '<span class="cat-soon">' + SOON + '</span>';
+      return '<a href="#destacados" data-cat="' + n + '" class="cat-card"><span class="cat-pic">' + pic + '</span><span class="cat-name">' + n + '</span><span class="cat-go">VER COLECCIÓN →</span></a>';
     }).join('');
     document.getElementById('filters').innerHTML = CATS.map(function (c) { return pill(c, c === state.cat); }).join('');
     document.getElementById('products').innerHTML = PRODUCTS.filter(function (p) {
