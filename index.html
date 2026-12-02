@@ -44,13 +44,13 @@ html{scroll-behavior:smooth}
 .pill{background:transparent;color:#CFC7B8;border:1px solid #4A453D;padding:10px 18px;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
 .pill.on{background:#E3C58C;color:#12110F;border-color:#E3C58C}
 .btn-line{border:1px solid #4A453D;color:#EDE7DC;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.cat-card{background:#FFFFFF;border-radius:6px;display:flex;flex-direction:column;align-items:center;padding:16px 16px 22px;gap:14px;transition:transform .25s ease,box-shadow .25s ease}
-.cat-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.cat-pic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cat-pic img{width:100%;height:100%;object-fit:contain}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cat-card{background:#FFFFFF;display:flex;flex-direction:column;align-items:center;padding:0 24px 22px;gap:6px;transition:box-shadow .25s ease}
+.cat-card:hover{box-shadow:0 10px 28px rgba(20,30,40,.12)}
+.cat-pic{width:100%;aspect-ratio:1.15/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cat-pic img{max-width:86%;max-height:92%;object-fit:contain;mix-blend-mode:multiply}
 .cat-soon{display:flex;flex-direction:column;align-items:center;gap:10px;color:#8F887B;font-size:12px}
-.cat-name{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#1B4535}
+.cat-name{font:700 13px Lato,Inter,system-ui,sans-serif;letter-spacing:.02em;color:#1D3B44}
 @media (max-width:800px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .soon{border-radius:10px;background:#1A1815;border:1px solid #2A2722;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8F887B;font-size:13px;letter-spacing:.04em}
 .btn-gold{background:#E3C58C;color:#12110F;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px;font-weight:600}
@@ -103,9 +103,8 @@ html{scroll-behavior:smooth}
 <a href="#anillos" class="up" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.3em; color: #8F887B; animation-delay: 4.2s">DESLIZA<span style="width: 1px; height: 40px; background: linear-gradient(#E3C58C, rgba(227,197,140,0))"></span></a>
 </section>
 
-<section id="colecciones" aria-label="Compra por categoría" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 24px; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; color: #E3C58C; text-align: center">COMPRA POR CATEGORÍA</p>
-<div id="collections" class="cats"></div>
+<section id="colecciones" aria-label="Categorías" style="background: #F6F7F9">
+<div id="collections" class="cats" style="max-width: 1400px; margin: 0 auto; padding: 24px 20px"></div>
 </section>
 
 <section id="anillos" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
@@ -210,6 +209,7 @@ html{scroll-behavior:smooth}
   ];
   var CATS = ['Todo', 'Anillos', 'Collares', 'Aretes', 'Pulseras'];
   var SOON = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="10" fill="none" stroke="#C9A15C" stroke-width="1.6"/><path d="M15 12 L18 8 H22 L25 12 L20 17Z" fill="none" stroke="#C9A15C" stroke-width="1.4"/></svg><span>Foto próximamente</span>';
+  var CAT_PICS = { Aretes: 'assets/img/aretes-medio-aro-pave-blanco.jpg' };
   var COVERS = { Anillos: 'assets/img/anillo-esmeralda-entrelazado.jpg', Collares: 'assets/img/collar-cadena-fina.jpg', Aretes: 'assets/img/aretes-medio-aro-pave.jpg' };
   var state = { ring: 'Todos', cat: 'Todo' };
 
@@ -240,7 +240,7 @@ html{scroll-behavior:smooth}
         '<a href="' + wa(o.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Consultar</a></article>';
     }).join('');
     document.getElementById('collections').innerHTML = ['Collares', 'Pulseras', 'Anillos', 'Aretes'].map(function (n) {
-      var pic = COVERS[n] ? '<img src="' + COVERS[n] + '" alt="" loading="lazy">' : '<span class="cat-soon">' + SOON + '</span>';
+      var src = CAT_PICS[n] || COVERS[n]; var pic = src ? '<img src="' + src + '" alt="" loading="lazy">' : '<span class="cat-soon">' + SOON + '</span>';
       return '<a href="#destacados" data-cat="' + n + '" class="cat-card"><span class="cat-pic">' + pic + '</span><span class="cat-name">' + n.toUpperCase() + '</span></a>';
     }).join('');
     document.getElementById('filters').innerHTML = CATS.map(function (c) { return pill(c, c === state.cat); }).join('');
