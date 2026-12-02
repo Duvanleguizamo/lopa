@@ -88,10 +88,7 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 
 /* step 3 */
 .final{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:28px 0 90px}
-.card .pic.photo,.final .show.photo{padding:0;overflow:hidden;position:relative}
-.ref{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.88);color:#3A4750;font-size:11px;padding:3px 8px;border-radius:999px}
-.credit{font-size:11px;color:#8A949C;margin-top:10px}
-.credit a{text-decoration:underline}
+.card .pic.photo,.final .show.photo{padding:0;overflow:hidden}
 .final .show{background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF0F3 75%);padding:8%;border-radius:12px;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:560px}
 .final h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;margin:0 0 6px}
 .lines{border-top:1px solid #E6E8EC;margin:18px 0}
@@ -136,15 +133,15 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
   ];
   var STYLES = ['Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Bisel'];
   var SETTINGS = [
-    { id: 's1', name: 'Clásico 4 garras', style: 'Solitario', price: 450000, photo: 'assets/img/anillo-solitario-clasico.jpg', photoMetals: ['blanco', 'platino'], photoShape: 'redondo' },
-    { id: 's2', name: 'Garras pétalo', style: 'Solitario', price: 580000, photo: 'https://images.unsplash.com/photo-1724937798320-d0c4fac1787d?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'redondo', credit: 'https://unsplash.com/photos/DpD5JvEwOds' },
-    { id: 's3', name: 'Seis garras', style: 'Solitario', price: 650000, photo: 'https://images.unsplash.com/photo-1677045419454-e8b201856472?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'redondo', credit: 'https://unsplash.com/photos/TLHbJJ7mE7U' },
-    { id: 's4', name: 'Halo redondo', style: 'Halo', price: 980000, photo: 'https://images.unsplash.com/photo-1613945407943-59cd755fd69e?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'redondo', credit: 'https://unsplash.com/photos/q_sPpAv0MXE' },
-    { id: 's5', name: 'Halo doble', style: 'Halo', price: 1490000, photo: 'https://images.unsplash.com/photo-1586104195538-050b9f74f58e?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'cojin', credit: 'https://unsplash.com/photos/wh_rZqPiCuw' },
-    { id: 's6', name: 'Pavé delicado', style: 'Pavé', price: 890000, photo: 'https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['amarillo'], photoShape: 'princesa', credit: 'https://unsplash.com/photos/NhrcL_C0sFA' },
-    { id: 's7', name: 'Pavé completo', style: 'Pavé', price: 1250000, photo: 'https://images.unsplash.com/photo-1605100804567-1ffe942b5cd6?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'pera', credit: 'https://unsplash.com/photos/9_35SjwzpnU' },
-    { id: 's8', name: 'Trilogía', style: 'Tres piedras', price: 1390000, photo: 'https://images.unsplash.com/photo-1694617230665-68d66db2ac98?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'redondo', credit: 'https://unsplash.com/photos/_Kt0AYwkG10' },
-    { id: 's9', name: 'Milgrain antiguo', style: 'Vintage', price: 1050000, photo: 'https://images.unsplash.com/photo-1591209627710-d2427565a41f?w=640&h=640&fit=crop&crop=entropy&auto=format&q=80', photoMetals: ['blanco', 'platino'], photoShape: 'redondo', credit: 'https://unsplash.com/photos/CCpQ12CZ2Pc' },
+    { id: 's1', name: 'Clásico 4 garras', style: 'Solitario', price: 450000, photo: 'assets/img/anillo-solitario-clasico.jpg', photoMetals: ['blanco', 'platino'] },
+    { id: 's2', name: 'Garras pétalo', style: 'Solitario', price: 580000 },
+    { id: 's3', name: 'Seis garras', style: 'Solitario', price: 650000 },
+    { id: 's4', name: 'Halo redondo', style: 'Halo', price: 980000 },
+    { id: 's5', name: 'Halo doble', style: 'Halo', price: 1490000 },
+    { id: 's6', name: 'Pavé delicado', style: 'Pavé', price: 890000 },
+    { id: 's7', name: 'Pavé completo', style: 'Pavé', price: 1250000 },
+    { id: 's8', name: 'Trilogía', style: 'Tres piedras', price: 1390000 },
+    { id: 's9', name: 'Milgrain antiguo', style: 'Vintage', price: 1050000 },
     { id: 's10', name: 'Bisel moderno', style: 'Bisel', price: 520000 }
   ];
   var SHAPES = [
@@ -303,9 +300,9 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
   }
 
   function photoFor(setting, metalId, stoneId, shapeId) {
-    return setting && setting.photo && setting.photoMetals.indexOf(metalId) >= 0 && shapeId === setting.photoShape && (stoneId === 'natural' || stoneId === 'lab') ? setting.photo : null;
+    return setting && setting.photo && setting.photoMetals.indexOf(metalId) >= 0 && shapeId === 'redondo' && (stoneId === 'natural' || stoneId === 'lab') ? setting.photo : null;
   }
-  function photoImg(src, alt, ref) { return '<img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' + (ref ? '<span class="ref">Foto de referencia del estilo</span>' : ''); }
+  function photoImg(src, alt) { return '<img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">'; }
 
   /* ---------- range slider ---------- */
   function rangeBlock(key, lo, hi, curMin, curMax, unit) {
@@ -362,9 +359,9 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
     var h = '<div class="bar"><span class="count">' + list.length + ' monturas</span>' + sortSel(f.sort) + '</div><div class="grid">';
     h += list.length ? list.map(function (x) {
       var on = st.setting && st.setting.id === x.s.id;
-      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-setting="' + x.s.id + '"><span class="pic' + (x.s.photo ? ' photo' : '') + '">' + (x.s.photo ? photoImg(x.s.photo, x.s.name, !photoFor(x.s, f.metal, 'natural', f.shape)) : ringSVG(x.s.style, f.metal, 'natural', f.shape, 0.6, 190)) + '</span><span class="body"><span class="name">' + x.s.name + '</span><span class="meta">' + x.s.style + ' · ' + find(METALS, f.metal).name + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta montura') + '</span></span></button>';
+      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-setting="' + x.s.id + '"><span class="pic' + (photoFor(x.s, f.metal, 'natural', f.shape) ? ' photo' : '') + '">' + (photoFor(x.s, f.metal, 'natural', f.shape) ? photoImg(x.s.photo, x.s.name) : ringSVG(x.s.style, f.metal, 'natural', f.shape, 0.6, 190)) + '</span><span class="body"><span class="name">' + x.s.name + '</span><span class="meta">' + x.s.style + ' · ' + find(METALS, f.metal).name + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta montura') + '</span></span></button>';
     }).join('') : '<div class="empty">No hay monturas con esos filtros. Prueba ampliando el precio o quitando un estilo.</div>';
-    return h + '</div><p class="credit">Las fotos de referencia de los estilos son de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (licencia libre). Tu anillo se fabrica con el metal y la piedra que elijas.</p>';
+    return h + '</div>';
   }
 
   /* ---------- step 2: piedra ---------- */
