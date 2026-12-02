@@ -88,7 +88,8 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 
 /* step 3 */
 .final{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:28px 0 90px}
-.card .pic.photo,.final .show.photo{padding:0;overflow:hidden}
+.card .pic.photo,.final .show.photo{padding:0;overflow:hidden;position:relative}
+.ref{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);color:#2B3740;font-size:11.5px;padding:4px 10px;border-radius:999px}
 .final .show{background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF0F3 75%);padding:8%;border-radius:12px;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:560px}
 .final h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;margin:0 0 6px}
 .lines{border-top:1px solid #E6E8EC;margin:18px 0}
@@ -299,13 +300,18 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
     return '<svg viewBox="26 14 148 186" width="' + (px || 180) + '" height="' + (px || 180) + '" style="width:100%;height:100%" role="img" aria-label="Anillo ' + style.toLowerCase() + '">' + o + '</svg>';
   }
 
-  /* one real photo of the solitaire, recoloured for every metal and stone */
-  function photoFor(setting, metalId, stoneId, shapeId) {
-    if (!setting || setting.id !== 's1' || shapeId !== 'redondo') return null;
+  /* one real photo, recoloured for every metal and stone, used for every setting */
+  function photoFor(setting, metalId, stoneId) {
     var gem = stoneId === 'esmeralda' ? 'esmeralda' : stoneId === 'zafiro' ? 'zafiro' : 'diamante';
     return 'assets/img/solitario/' + metalId + '-' + gem + '.jpg';
   }
-  function photoImg(src, alt) { return '<img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">'; }
+  function refNote(setting, shapeId) {
+    var parts = [];
+    if (setting && setting.style !== 'Solitario') parts.push(setting.style);
+    if (shapeId && shapeId !== 'redondo') parts.push('forma ' + find(SHAPES, shapeId).name.toLowerCase());
+    return parts.length ? 'Referencia · ' + parts.join(' · ') : '';
+  }
+  function photoImg(src, alt, note) { return '<img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' + (note ? '<span class="ref">' + esc(note) + '</span>' : ''); }
 
   /* ---------- range slider ---------- */
   function rangeBlock(key, lo, hi, curMin, curMax, unit) {
@@ -362,7 +368,7 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
     var h = '<div class="bar"><span class="count">' + list.length + ' monturas</span>' + sortSel(f.sort) + '</div><div class="grid">';
     h += list.length ? list.map(function (x) {
       var on = st.setting && st.setting.id === x.s.id;
-      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-setting="' + x.s.id + '"><span class="pic' + (photoFor(x.s, f.metal, 'natural', f.shape) ? ' photo' : '') + '">' + (photoFor(x.s, f.metal, 'natural', f.shape) ? photoImg(photoFor(x.s, f.metal, 'natural', f.shape), x.s.name) : ringSVG(x.s.style, f.metal, 'natural', f.shape, 0.6, 190)) + '</span><span class="body"><span class="name">' + x.s.name + '</span><span class="meta">' + x.s.style + ' · ' + find(METALS, f.metal).name + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta montura') + '</span></span></button>';
+      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-setting="' + x.s.id + '"><span class="pic photo">' + photoImg(photoFor(x.s, f.metal, 'natural'), x.s.name, refNote(x.s, f.shape)) + '</span><span class="body"><span class="name">' + x.s.name + '</span><span class="meta">' + x.s.style + ' · ' + find(METALS, f.metal).name + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta montura') + '</span></span></button>';
     }).join('') : '<div class="empty">No hay monturas con esos filtros. Prueba ampliando el precio o quitando un estilo.</div>';
     return h + '</div>';
   }
@@ -395,7 +401,7 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
     var metal = st.f1.metal, style = st.setting ? st.setting.style : 'Solitario';
     h += list.length ? list.map(function (x) {
       var on = st.gem && st.gem.stone === f.stone && st.gem.shape === f.shape && st.gem.carat === x.c;
-      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-gem="' + x.c + '"><span class="pic' + (photoFor(st.setting, metal, f.stone, f.shape) ? ' photo' : '') + '">' + (photoFor(st.setting, metal, f.stone, f.shape) ? photoImg(photoFor(st.setting, metal, f.stone, f.shape), 'Anillo') : ringSVG(style, metal, f.stone, f.shape, x.c, 190)) + '</span><span class="body"><span class="name">' + stone.short + ' ' + shape.name.toLowerCase() + ' · ' + x.c.toFixed(2) + ' ct</span><span class="meta">Talla ' + x.g.toLowerCase() + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta piedra') + '</span></span></button>';
+      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-gem="' + x.c + '"><span class="pic photo">' + photoImg(photoFor(st.setting, metal, f.stone), 'Anillo', refNote(st.setting, f.shape)) + '</span><span class="body"><span class="name">' + stone.short + ' ' + shape.name.toLowerCase() + ' · ' + x.c.toFixed(2) + ' ct</span><span class="meta">Talla ' + x.g.toLowerCase() + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta piedra') + '</span></span></button>';
     }).join('') : '<div class="empty">No hay piedras en ese rango de precio.</div>';
     return h + '</div>';
   }
@@ -409,7 +415,7 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
     var gemName = stone.name + ' ' + shape.name.toLowerCase() + ', ' + st.gem.carat.toFixed(2) + ' ct';
     var msg = 'Hola LOPA, quiero este anillo: montura ' + st.setting.name + ' en ' + m.name + ', ' + gemName + '. Talla: ' + (st.size || 'no sé mi talla') + (st.engraving ? '. Grabado: ' + st.engraving : '') + '. Total estimado: ' + cop(total) + '.';
     var link = window.lopaWaLink ? window.lopaWaLink(msg) : 'https://wa.me/?text=' + encodeURIComponent(msg);
-    return '<div class="final"><div class="show' + (photoFor(st.setting, m.id, st.gem.stone, st.gem.shape) ? ' photo' : '') + '">' + (photoFor(st.setting, m.id, st.gem.stone, st.gem.shape) ? photoImg(photoFor(st.setting, m.id, st.gem.stone, st.gem.shape), 'Tu anillo LOPA') : ringSVG(st.setting.style, m.id, st.gem.stone, st.gem.shape, st.gem.carat, 420)) + '</div><div>' +
+    return '<div class="final"><div class="show photo">' + photoImg(photoFor(st.setting, m.id, st.gem.stone), 'Tu anillo LOPA', refNote(st.setting, st.gem.shape)) + '</div><div>' +
       '<h2>Tu anillo LOPA</h2><p style="margin:0;color:#5B6770">Revisa tu diseño y te lo confirmamos por WhatsApp.</p>' +
       '<div class="lines"><div class="line"><span>' + esc(st.setting.name) + '<small>Montura ' + st.setting.style.toLowerCase() + ' · ' + m.name + '</small></span><span style="text-align:right">' + cop(sp) + '<br><button type="button" data-go="1">Cambiar</button></span></div>' +
       '<div class="line"><span>' + esc(gemName) + '<small>Piedra central</small></span><span style="text-align:right">' + cop(gp) + '<br><button type="button" data-go="2">Cambiar</button></span></div></div>' +
