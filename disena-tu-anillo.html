@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diseña tu anillo – LOPA Joyería</title>
+<title>Diseña tu anillo – LOPA Jewelry &amp; Objects</title>
 <meta name="description" content="Diseña tu anillo de compromiso LOPA: elige montura, metal, piedra y quilates, y mira el precio al instante.">
 <meta name="theme-color" content="#12110F">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -64,6 +64,7 @@ button{cursor:pointer}
 <div id="panel" style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px"></div>
 </main>
 
+<script src="assets/whatsapp.js"></script>
 <script>
 (function () {
   var METALS = [
@@ -154,7 +155,7 @@ button{cursor:pointer}
       h += '<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#CFC7B8">Talla del anillo<select id="size" class="field" style="max-width:240px"><option>No sé mi talla</option>' + SIZES.map(function (z) { return '<option' + (s.size === z ? ' selected' : '') + '>' + z + '</option>'; }).join('') + '</select></label>';
       h += '<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#CFC7B8">Grabado (opcional)<input id="engraving" class="field" type="text" maxlength="20" placeholder="Ej.: iniciales o una fecha" value="' + esc(s.engraving) + '"></label>';
       h += '<div class="row" style="gap:12px;margin-top:8px">' + btn('ghost', false, 'data-step="2"', '← Piedra') +
-        '<a class="cta" id="wa" href="https://wa.me/?text=' + msg + '" target="_blank" rel="noopener">Solicitar por WhatsApp</a>' +
+        '<a class="cta" id="wa" href="' + window.lopaWaLink(decodeURIComponent(msg)) + '" target="_blank" rel="noopener">Solicitar por WhatsApp</a>' +
         '<a class="ghost" href="index.html#contacto">Agendar cita en el taller</a></div>';
     }
     document.getElementById('panel').innerHTML = h;
