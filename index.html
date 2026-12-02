@@ -60,6 +60,8 @@ html{scroll-behavior:smooth}
 .soon{border-radius:10px;background:#1A1815;border:1px solid #2A2722;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8F887B;font-size:13px;letter-spacing:.04em}
 .btn-gold{background:#E3C58C;color:#12110F;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px;font-weight:600}
 .btn-gold:hover{color:#12110F;background:#F0D49E}
+header{position:sticky;top:0;z-index:100;padding:16px max(32px,calc((100% - 1240px)/2));background:rgba(18,17,15,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+section{scroll-margin-top:84px}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid #3A352D;border-radius:50%;background:transparent;color:#EDE7DC;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .menu-btn svg{width:20px;height:20px}
 #mnav{position:fixed;inset:0;z-index:200;background:#12110F;display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;font-family:Inter,system-ui,sans-serif;color:#EDE7DC}
@@ -85,7 +87,7 @@ html{scroll-behavior:smooth}
 .mn-foot small{color:#8F887B;font-size:12px;letter-spacing:.2em}
 body.mn-lock{overflow:hidden}body.mn-lock .lopa-wa{display:none}
 @media (max-width:700px){
-header{padding:14px 20px!important;flex-wrap:nowrap!important;position:sticky;top:0;z-index:100;background:rgba(18,17,15,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+header{padding:14px 20px!important;flex-wrap:nowrap!important}
 header .cta-top{padding:10px 16px!important;font-size:13px!important;margin-left:auto}
 .menu-btn{display:inline-flex}
 header nav{display:none!important}
@@ -97,7 +99,7 @@ section h2{font-size:38px!important}section{scroll-margin-top:72px}}
 <div id="mnav" role="dialog" aria-modal="true" aria-label="Menú"><div class="mn-top"><button type="button" class="mn-x" aria-label="Cerrar menú" onclick="lopaMenu(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="#contacto" class="mn-cita">Agendar cita<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div><nav class="mn-body"><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Anillos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#anillos" data-ring="Todos">Todos los anillos</a><a href="#anillos" data-ring="Esmeraldas">Esmeraldas</a><a href="#anillos" data-ring="Solitario">Solitario</a><a href="#anillos" data-ring="Pavé">Pavé</a><a href="#anillos" data-ring="Argollas">Argollas de matrimonio</a></div></div></div><a href="disena-tu-anillo.html" class="mn-item mn-gold">Diseña tu anillo</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Joyería<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#destacados" data-pcat="Collares">Collares</a><a href="#destacados" data-pcat="Pulseras">Pulseras</a><a href="#destacados" data-pcat="Anillos">Anillos</a><a href="#destacados" data-pcat="Aretes">Aretes</a><a href="#destacados" data-pcat="Todo">Ver todos los coleccionables</a></div></div></div><a href="#objetos" class="mn-item">Objetos de esmeralda</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Sobre nosotros<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#taller">Nuestro taller</a><a href="#contacto">Contacto</a></div></div></div></nav><div class="mn-foot"><a href="#contacto" data-wa="" class="mn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a><small>LOPA · JEWELRY &amp; OBJECTS</small></div></div>
 <div style="font-family: Inter, system-ui, sans-serif; color: #EDE7DC; background: #12110F; min-height: 100vh">
 
-<header style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#inicio" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; letter-spacing: 0.12em; color: #EDE7DC">LOPA</a>
 <nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; letter-spacing: 0.04em">
 <a href="#colecciones" style="color: #CFC7B8">Colecciones</a>
