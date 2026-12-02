@@ -193,20 +193,21 @@ html{scroll-behavior:smooth}
 <script src="assets/whatsapp.js?v=5"></script>
 <script>
 (function () {
+  function money(n) { return n ? '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : 'Consultar precio'; }
   var RINGS = [
-    { name: 'Esmeralda entrelazado', style: 'Pavé', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
-    { name: 'Esmeralda cinco piedras', style: 'Cinco piedras', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
-    { name: 'Solitario clásico', style: 'Solitario', metal: 'Oro blanco 18k', img: 'assets/img/anillo-solitario-clasico.jpg' },
-    { name: 'Argollas de matrimonio', style: 'Argollas', metal: 'Oro 18k' }
+    { price: 1290000, name: 'Esmeralda entrelazado', style: 'Pavé', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
+    { price: 1590000, name: 'Esmeralda cinco piedras', style: 'Cinco piedras', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
+    { price: 2890000, name: 'Solitario clásico', style: 'Solitario', metal: 'Oro blanco 18k', img: 'assets/img/anillo-solitario-clasico.jpg' },
+    { price: 2450000, name: 'Argollas de matrimonio', style: 'Argollas', metal: 'Oro 18k' }
   ];
   var RING_CATS = ['Todos', 'Esmeraldas', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Argollas'];
   var PRODUCTS = [
-    { name: 'Anillo esmeralda entrelazado', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
-    { name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares', img: 'assets/img/collar-cadena-fina.jpg' },
-    { name: 'Aretes medio aro pavé', material: 'Oro rosado y piedras blancas', cat: 'Aretes', img: 'assets/img/aretes-medio-aro-pave.jpg' },
-    { name: 'Anillo esmeralda cinco piedras', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
-    { name: 'Brazalete abierto', material: 'Dorado pulido', cat: 'Pulseras', img: 'assets/img/pulsera-brazalete-abierto.jpg' },
-    { name: 'Argollas de matrimonio', material: 'Oro 18k', cat: 'Anillos' }
+    { price: 1290000, name: 'Anillo esmeralda entrelazado', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
+    { price: 1190000, name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares', img: 'assets/img/collar-cadena-fina.jpg' },
+    { price: 1350000, name: 'Aretes medio aro pavé', material: 'Oro rosado y piedras blancas', cat: 'Aretes', img: 'assets/img/aretes-medio-aro-pave.jpg' },
+    { price: 1590000, name: 'Anillo esmeralda cinco piedras', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
+    { price: 1050000, name: 'Brazalete abierto', material: 'Dorado pulido', cat: 'Pulseras', img: 'assets/img/pulsera-brazalete-abierto.jpg' },
+    { price: 2450000, name: 'Argollas de matrimonio', material: 'Oro 18k', cat: 'Anillos' }
   ];
   var OBJECTS = [
     { name: 'Caballo tallado en roca de esmeralda', desc: 'Talla a mano en roca, con cristales de esmeralda y pirita a la vista.', img: 'assets/img/objeto-caballo-esmeralda.jpg' },
@@ -220,7 +221,7 @@ html{scroll-behavior:smooth}
   var COVERS = { Anillos: 'assets/img/anillo-esmeralda-entrelazado.jpg', Collares: 'assets/img/collar-cadena-fina.jpg', Pulseras: 'assets/img/pulsera-brazalete-abierto.jpg', Aretes: 'assets/img/aretes-medio-aro-pave.jpg' };
   var state = { ring: 'Todos', cat: 'Todo' };
 
-  function wa(name) { var t = 'Hola LOPA, me interesa: ' + name + '. ¿Me das precio y disponibilidad?'; return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
+  function wa(name, price) { var t = 'Hola LOPA, me interesa: ' + name + (price ? ' (' + money(price) + ')' : '') + '. ' + (price ? '¿Está disponible?' : '¿Me das precio y disponibilidad?'); return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pill(label, on) {
     return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-v="' + esc(label) + '">' + esc(label) + '</button>';
@@ -236,9 +237,9 @@ html{scroll-behavior:smooth}
       return state.ring === 'Todos' || r.style === state.ring || r.cat === state.ring;
     }).map(function (r) {
       return '<article style="display:flex;flex-direction:column;gap:10px">' + photo(r, '1 / 1', 'Foto del anillo') +
-        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(r.name) + '</h3><span style="font-size:13px;color:#E3C58C;white-space:nowrap">Consultar precio</span></div>' +
+        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(r.name) + '</h3><span style="font-size:15px;font-weight:500;color:#E3C58C;white-space:nowrap">' + money(r.price) + '</span></div>' +
         '<p style="margin:0;font-size:14px;color:#A49C8E">' + esc(r.style) + ' · ' + esc(r.metal) + '</p>' +
-        '<div style="display:flex;gap:8px;margin-top:4px"><a href="disena-tu-anillo.html" class="btn-line" style="flex:1">Personalizar</a><a href="' + wa(r.name) + '" target="_blank" rel="noopener" class="btn-gold" style="flex:1">Lo quiero</a></div></article>';
+        '<div style="display:flex;gap:8px;margin-top:4px"><a href="disena-tu-anillo.html" class="btn-line" style="flex:1">Personalizar</a><a href="' + wa(r.name, r.price) + '" target="_blank" rel="noopener" class="btn-gold" style="flex:1">Lo quiero</a></div></article>';
     }).join('');
     document.getElementById('objects').innerHTML = OBJECTS.map(function (o) {
       return '<article style="display:flex;flex-direction:column;gap:12px">' + photo(o, '4 / 5', '') +
@@ -255,8 +256,8 @@ html{scroll-behavior:smooth}
       return state.cat === 'Todo' || p.cat === state.cat;
     }).map(function (p) {
       return '<article style="display:flex;flex-direction:column;gap:12px">' + photo(p, '4 / 5', 'Foto del producto') +
-        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(p.name) + '</h3><span style="font-size:13px;color:#E3C58C;white-space:nowrap">Consultar precio</span></div>' +
-        '<p style="margin:0;font-size:14px;color:#A49C8E">' + esc(p.material) + '</p><a href="' + wa(p.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Lo quiero</a></article>';
+        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(p.name) + '</h3><span style="font-size:15px;font-weight:500;color:#E3C58C;white-space:nowrap">' + money(p.price) + '</span></div>' +
+        '<p style="margin:0;font-size:14px;color:#A49C8E">' + esc(p.material) + '</p><a href="' + wa(p.name, p.price) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Lo quiero</a></article>';
     }).join('');
   }
   document.getElementById('ring-filters').addEventListener('click', function (e) {
