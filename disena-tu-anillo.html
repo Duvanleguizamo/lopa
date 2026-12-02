@@ -16,102 +16,78 @@ a{color:inherit;text-decoration:none}
 button,input,select{font-family:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 .top{background:#12110F;color:#EDE7DC}
-.top-in{max-width:1500px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top-in{max-width:1400px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:.14em}
 .back{font-size:14px;color:#CFC7B8}
 .back:hover{color:#E3C58C}
-.wrap{max-width:1500px;margin:0 auto;padding:0 28px}
-h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4vw,46px);margin:36px 0 22px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 28px}
+h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4vw,46px);margin:32px 0 20px}
 
 /* stepper */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#F6F7F9;border:1px solid #E6E8EC;border-radius:10px;padding:16px 16px 0}
-.step{display:flex;align-items:center;gap:14px;padding:0 0 16px;text-align:left;border-bottom:2px solid transparent;margin-right:20px;min-width:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#F6F7F9;border:1px solid #E6E8EC;border-radius:10px;padding:14px 14px 0}
+.step{display:flex;align-items:center;gap:14px;padding:0 0 14px;text-align:left;border-bottom:2px solid transparent;margin-right:18px;min-width:0}
 .step.on{border-bottom-color:#1D2B33}
-.step .num{flex:none;width:60px;height:60px;border-radius:8px;background:#E7E9ED;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;color:#3A4750}
+.step .num{flex:none;width:56px;height:56px;border-radius:8px;background:#E7E9ED;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#3A4750}
 .step.on .num{background:#1D2B33;color:#FFFFFF}
 .step.done .num{background:#1B5139;color:#FFFFFF}
 .step .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.step .small{font-size:14px;color:#3A4750}
-.step .big{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:600;white-space:nowrap}
+.step .small{font-size:13.5px;color:#3A4750}
+.step .big{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:600;white-space:nowrap}
 .step .sel{font-size:12.5px;color:#1B5139;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.step .sel b{font-weight:600}
 
-/* filters */
-.ftoggle{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:#3A4750;font-size:13px}
-.ftoggle::before,.ftoggle::after{content:"";flex:1;height:1px;background:#E6E8EC}
-.ftoggle button{display:inline-flex;align-items:center;gap:6px;font-size:13px}
-.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px;padding:18px 16px 8px}
-.fgroup h3{margin:0 0 14px;font-size:17px;font-weight:500;color:#1D2B33}
-.tiles{display:flex;flex-wrap:wrap;gap:12px}
-.tile{width:110px;min-height:80px;border:1px solid #E1E4E8;border-radius:6px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 6px;font-size:12.5px;color:#2B3740;transition:border-color .15s,box-shadow .15s}
+/* designer layout */
+.designer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;padding:28px 0 90px;align-items:start}
+.preview{position:relative;border-radius:14px;overflow:hidden;background:#EFE7DC;aspect-ratio:1/1}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.preview img.fade{opacity:0}
+.ref{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#2B3740;font-size:12px;padding:5px 11px;border-radius:999px}
+.tagline{position:absolute;right:12px;top:12px;background:rgba(18,17,15,.75);color:#F3DDB0;font-size:12px;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+.panel h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;margin:0 0 4px}
+.panel .sub{margin:0 0 22px;color:#5B6770;font-size:14.5px}
+.group{margin-bottom:24px}
+.group h3{margin:0 0 12px;font-size:15px;font-weight:600;color:#1D2B33;display:flex;justify-content:space-between;gap:10px}
+.group h3 span{font-weight:400;color:#5B6770}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.tile{min-height:78px;border:1px solid #E1E4E8;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 6px;font-size:12.5px;color:#2B3740;transition:border-color .15s,box-shadow .15s;text-align:center}
 .tile:hover{border-color:#9AA3AB}
 .tile.on{border:1.5px solid #1D2B33;box-shadow:0 2px 8px rgba(29,43,51,.12)}
 .tile svg{display:block}
 .metal-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#3A2F1F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.more{margin-top:12px;font-size:13px;color:#2B3740;display:inline-flex;align-items:center;gap:6px}
-
-/* range */
-.range{position:relative;height:34px}
-.range .track{position:absolute;left:12px;right:12px;top:15px;height:5px;background:#E1E4E8;border-radius:3px}
-.range .fill{position:absolute;top:15px;height:5px;background:#1D2B33;border-radius:3px}
-.range input[type=range]{position:absolute;left:0;right:0;top:4px;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:26px}
-.range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:1px solid #C9CED4;box-shadow:0 1px 4px rgba(0,0,0,.15);cursor:grab}
-.range input[type=range]::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#FFFFFF;border:1px solid #C9CED4;cursor:grab}
-.range input[type=range]::-webkit-slider-runnable-track{background:none}
-.range input[type=range]::-moz-range-track{background:none}
-.range input[type=range]:focus{outline:none}
-.range input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(27,81,57,.35)}
-.range input[data-end=min]{z-index:2}
-.range input[data-end=max]{z-index:3}
-.minmax{display:flex;align-items:center;gap:12px;margin-top:14px}
-.minmax label{flex:1;display:flex;align-items:center;border:1px solid #D4D8DD;border-radius:6px;height:42px;padding:0 12px;font-size:14px;gap:6px}
-.minmax input{border:0;outline:0;width:100%;font-size:14px;background:none}
-.minmax span.dash{color:#9AA3AB}
-
-/* results */
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:28px 0 16px;padding:0 4px}
-.count{font-size:14px;color:#3A4750}
-.sort{display:flex;align-items:center;gap:10px;font-size:14px}
-.sort select{height:40px;border:1px solid #D4D8DD;border-radius:6px;padding:0 12px;background:#FFFFFF;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:80px}
-.card{border:1px solid #E6E8EC;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,border-color .2s;text-align:left}
-.card:hover{box-shadow:0 10px 26px rgba(29,43,51,.10);border-color:#CFD4DA}
-.card.on{border:1.5px solid #1B5139}
-.card .pic{background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF0F3 75%);aspect-ratio:1/1;padding:6% 8% 2%;display:flex;align-items:center;justify-content:center}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
-.card .name{font-size:15px;font-weight:600}
-.card .meta{font-size:13px;color:#5B6770}
-.card .price{font-size:15px;font-weight:600;color:#1B5139}
-.card .choose{margin-top:8px;height:40px;border-radius:6px;background:#1D2B33;color:#FFFFFF;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
-.card:hover .choose{background:#1B5139}
-.empty{grid-column:1/-1;padding:40px;text-align:center;color:#5B6770;border:1px dashed #D4D8DD;border-radius:8px}
-
-/* step 3 */
-.final{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:28px 0 90px}
-.card .pic.photo,.final .show.photo{padding:0;overflow:hidden;position:relative}
-.ref{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);color:#2B3740;font-size:11.5px;padding:4px 10px;border-radius:999px}
-.final .show{background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF0F3 75%);padding:8%;border-radius:12px;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:560px}
-.final h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;margin:0 0 6px}
-.lines{border-top:1px solid #E6E8EC;margin:18px 0}
-.line{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E6E8EC;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{height:40px;min-width:62px;padding:0 14px;border:1px solid #D4D8DD;border-radius:999px;font-size:14px;background:#FFFFFF}
+.pill.on{background:#1D2B33;color:#FFFFFF;border-color:#1D2B33}
+.pricebox{border-top:1px solid #E6E8EC;margin-top:6px;padding-top:18px}
+.prow{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#3A4750;margin-bottom:6px}
+.ptotal{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 2px}
+.ptotal b{font-size:28px;color:#1B5139}
+.note{font-size:12.5px;color:#5B6770;margin:0 0 18px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:8px;background:#1B5139;color:#FFFFFF;font-weight:600;font-size:16px}
+.cta:hover{background:#163F2D}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:8px;border:1px solid #1D2B33;font-size:15px;margin-top:10px}
+.lines{border-top:1px solid #E6E8EC;margin:6px 0 16px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #E6E8EC;font-size:15px}
 .line small{display:block;color:#5B6770;font-size:13px;margin-top:2px}
 .line button{font-size:13px;color:#1B5139;text-decoration:underline}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 4px}
-.total b{font-size:28px;color:#1B5139}
-.note{font-size:12.5px;color:#5B6770;margin:0 0 20px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;margin-bottom:14px}
-.field select,.field input{height:44px;border:1px solid #D4D8DD;border-radius:6px;padding:0 12px;font-size:15px;background:#FFFFFF;max-width:360px}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:8px;background:#1B5139;color:#FFFFFF;font-weight:600;font-size:16px;margin-top:6px}
-.cta:hover{background:#163F2D}
-.ghost{display:flex;align-items:center;justify-content:center;height:48px;border-radius:8px;border:1px solid #1D2B33;font-size:15px;margin-top:10px}
+.field select,.field input{height:44px;border:1px solid #D4D8DD;border-radius:6px;padding:0 12px;font-size:15px;background:#FFFFFF}
 
 @media (max-width:900px){
-  .filters{grid-template-columns:1fr;gap:26px}
-  .final{grid-template-columns:1fr}
-  .step .big{font-size:17px}.step .num{width:44px;height:44px;font-size:20px}.step .small,.step .sel{display:none}
-  .steps{padding:12px 10px 0}.step{margin-right:8px;gap:8px}
+  .designer{grid-template-columns:1fr;gap:22px;padding-top:18px}
 }
-@media (max-width:560px){.tile{width:calc(33.33% - 8px)}.wrap{padding:0 16px}.top-in{padding:16px}}
+@media (max-width:640px){
+  .wrap{padding:0 16px}.top-in{padding:14px 16px}.logo{font-size:24px}
+  h1.title{margin:22px 0 14px}
+  .steps{padding:10px 6px 0;border-radius:12px}
+  .step{flex-direction:column;align-items:center;gap:6px;margin:0;padding:0 2px 10px;text-align:center}
+  .step .num{width:36px;height:36px;font-size:16px;border-radius:50%}
+  .step .small,.step .sel,.step .big svg{display:none}
+  .step .big{font-size:13.5px;justify-content:center}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tile{min-height:72px;font-size:11.5px;padding:8px 4px}
+  .tiles.m4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tiles.m4 .tile{font-size:10.5px}
+  .panel h2{font-size:28px}
+}
 </style>
 </head>
 <body>
@@ -119,7 +95,10 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 <main class="wrap">
 <h1 class="title">Diseña tu anillo</h1>
 <nav class="steps" id="steps" aria-label="Pasos"></nav>
-<div id="view"></div>
+<div class="designer">
+  <div class="preview" id="preview"><img id="pimg" alt="Vista de tu anillo"><span class="tagline" id="ptag"></span><span class="ref" id="pref" hidden></span></div>
+  <div class="panel" id="panel"></div>
+</div>
 </main>
 
 <script src="assets/whatsapp.js?v=5"></script>
@@ -127,23 +106,18 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 (function () {
   /* ---------- data (precios de referencia en COP) ---------- */
   var METALS = [
-    { id: 'rosa', name: 'Oro rosa 18K', tag: '18K', fill: '#F2C3AE', ring: ['#F7D2BE', '#C98762', '#8E5236'], mult: 1 },
-    { id: 'blanco', name: 'Oro blanco 18K', tag: '18K', fill: '#E4E6E8', ring: ['#FFFFFF', '#C9CDD2', '#8E949B'], mult: 1 },
-    { id: 'amarillo', name: 'Oro amarillo 18K', tag: '18K', fill: '#F1D394', ring: ['#FFF1C2', '#D9AE44', '#8A6A22'], mult: 1 },
-    { id: 'platino', name: 'Platino', tag: 'PT', fill: '#D3D7DC', ring: ['#F4F6F8', '#B9BEC4', '#7D838A'], mult: 1.35 }
+    { id: 'blanco', name: 'Oro blanco 18K', tag: '18K', fill: '#E4E6E8', mult: 1 },
+    { id: 'amarillo', name: 'Oro amarillo 18K', tag: '18K', fill: '#F1D394', mult: 1 },
+    { id: 'rosa', name: 'Oro rosa 18K', tag: '18K', fill: '#F2C3AE', mult: 1 },
+    { id: 'platino', name: 'Platino', tag: 'PT', fill: '#D3D7DC', mult: 1.35 }
   ];
-  var STYLES = ['Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Bisel'];
-  var SETTINGS = [
-    { id: 's1', name: 'Clásico 4 garras', style: 'Solitario', price: 450000 },
-    { id: 's2', name: 'Garras pétalo', style: 'Solitario', price: 580000 },
-    { id: 's3', name: 'Seis garras', style: 'Solitario', price: 650000 },
-    { id: 's4', name: 'Halo redondo', style: 'Halo', price: 980000 },
-    { id: 's5', name: 'Halo doble', style: 'Halo', price: 1490000 },
-    { id: 's6', name: 'Pavé delicado', style: 'Pavé', price: 890000 },
-    { id: 's7', name: 'Pavé completo', style: 'Pavé', price: 1250000 },
-    { id: 's8', name: 'Trilogía', style: 'Tres piedras', price: 1390000 },
-    { id: 's9', name: 'Milgrain antiguo', style: 'Vintage', price: 1050000 },
-    { id: 's10', name: 'Bisel moderno', style: 'Bisel', price: 520000 }
+  var STYLES = [
+    { id: 'solitario', name: 'Solitario', price: 450000 },
+    { id: 'bisel', name: 'Bisel', price: 520000 },
+    { id: 'pave', name: 'Pavé', price: 890000 },
+    { id: 'halo', name: 'Halo', price: 980000 },
+    { id: 'vintage', name: 'Vintage', price: 1050000 },
+    { id: 'trilogia', name: 'Tres piedras', price: 1390000 }
   ];
   var SHAPES = [
     { id: 'redondo', name: 'Redondo', d: 'M12 2 A10 10 0 1 1 11.99 2 Z', facets: 'M12 2 L12 22 M2 12 H22 M6 4 L18 20 M18 4 L6 20' },
@@ -156,366 +130,156 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
     { id: 'marquesa', name: 'Marquesa', d: 'M12 1.5 C17 6 18.5 9 18.5 12 C18.5 15 17 18 12 22.5 C7 18 5.5 15 5.5 12 C5.5 9 7 6 12 1.5Z', facets: 'M12 1.5 V22.5 M5.5 12 H18.5 M8 7 L16 17 M16 7 L8 17' }
   ];
   var STONES = [
-    { id: 'natural', name: 'Diamante natural', short: 'Diamante', fill: ['#FFFFFF', '#DDE8F0', '#A9BCCB'], perCt: 9000000 },
-    { id: 'lab', name: 'Diamante de laboratorio', short: 'Diamante lab', fill: ['#FFFFFF', '#E3ECF2', '#B3C4D1'], perCt: 2500000 },
-    { id: 'esmeralda', name: 'Esmeralda', short: 'Esmeralda', fill: ['#7BE0A6', '#1E9A57', '#0E5C33'], perCt: 4000000 },
-    { id: 'zafiro', name: 'Zafiro', short: 'Zafiro', fill: ['#8FB3F2', '#2F5FB3', '#173A7A'], perCt: 3500000 }
+    { id: 'natural', name: 'Diamante natural', short: 'Diamante', img: 'diamante', fill: ['#FFFFFF', '#DDE8F0', '#A9BCCB'], perCt: 9000000 },
+    { id: 'lab', name: 'Diamante de laboratorio', short: 'Diamante lab', img: 'diamante', fill: ['#FFFFFF', '#E3ECF2', '#B3C4D1'], perCt: 2500000 },
+    { id: 'esmeralda', name: 'Esmeralda', short: 'Esmeralda', img: 'esmeralda', fill: ['#7BE0A6', '#1E9A57', '#0E5C33'], perCt: 4000000 },
+    { id: 'zafiro', name: 'Zafiro', short: 'Zafiro', img: 'zafiro', fill: ['#8FB3F2', '#2F5FB3', '#173A7A'], perCt: 3500000 }
   ];
-  var CARATS = [0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1, 1.25, 1.5, 2];
+  var CARATS = [0.3, 0.5, 0.75, 1, 1.25, 1.5, 2];
   var SIZES = ['4', '4,5', '5', '5,5', '6', '6,5', '7', '7,5', '8', '8,5', '9', '9,5', '10'];
-  var GRADES = ['Excelente', 'Muy buena', 'Excelente', 'Ideal'];
 
-  var st = {
-    step: 1, showFilters: true, moreShapes: false,
-    f1: { styles: [], metal: 'blanco', shape: 'redondo', min: null, max: null, sort: 'asc' },
-    f2: { stone: 'natural', shape: 'redondo', min: null, max: null, sort: 'asc' },
-    setting: null, gem: null, size: '', engraving: ''
-  };
+  var st = { step: 1, style: 'solitario', metal: 'blanco', stone: 'natural', shape: 'redondo', carat: 1, montura: false, piedra: false, size: '', engraving: '' };
 
-  /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
   function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; }
   function cop(n) { return '$' + (Math.round(n / 1000) * 1000).toLocaleString('es-CO'); }
-  function num(n) { return (Math.round(n / 1000) * 1000).toLocaleString('es-CO'); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function settingPrice(s, metalId) { return s.price * find(METALS, metalId).mult; }
-  function gemPrice(stoneId, carat) { return find(STONES, stoneId).perCt * Math.pow(carat, 1.5); }
   var uid = 0;
 
-  /* ---------- drawings ---------- */
-  function styleIcon(style) {
+  function mountPrice() { return find(STYLES, st.style).price * find(METALS, st.metal).mult; }
+  function stonePrice(stoneId, carat) { return find(STONES, stoneId || st.stone).perCt * Math.pow(carat || st.carat, 1.5); }
+  function photo() { return 'assets/img/estilos/' + st.style + '-' + st.metal + '-' + find(STONES, st.stone).img + '.jpg'; }
+
+  /* ---------- icons ---------- */
+  function styleIcon(id) {
     var band = '<path d="M2 17 H13 M31 17 H42" stroke="#2B3740" stroke-width="1.4" fill="none"/>';
     var gem = '<circle cx="22" cy="17" r="7" fill="#fff" stroke="#2B3740" stroke-width="1.4"/><path d="M15 17 H29 M22 10 L19 17 L22 24 L25 17Z" stroke="#2B3740" stroke-width=".9" fill="none"/>';
     var extra = '';
-    if (style === 'Halo') extra = '<circle cx="22" cy="17" r="10.5" fill="none" stroke="#2B3740" stroke-width="1.1" stroke-dasharray="1.4 1.6"/>';
-    if (style === 'Pavé') band = '<path d="M2 17 H13 M31 17 H42" stroke="#2B3740" stroke-width="1.4"/><g fill="none" stroke="#2B3740" stroke-width=".9"><circle cx="4" cy="17" r="1.6"/><circle cx="8" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.4"/><circle cx="32" cy="17" r="1.4"/><circle cx="36" cy="17" r="1.6"/><circle cx="40" cy="17" r="1.6"/></g>';
-    if (style === 'Tres piedras') extra = '<circle cx="9.5" cy="17" r="3.6" fill="#fff" stroke="#2B3740" stroke-width="1.2"/><circle cx="34.5" cy="17" r="3.6" fill="#fff" stroke="#2B3740" stroke-width="1.2"/>';
-    if (style === 'Vintage') extra = '<path d="M10 12 Q13 8 16 11 M34 12 Q31 8 28 11 M10 22 Q13 26 16 23 M34 22 Q31 26 28 23" stroke="#2B3740" stroke-width="1.1" fill="none"/>';
-    if (style === 'Bisel') gem = '<circle cx="22" cy="17" r="8.5" fill="#fff" stroke="#2B3740" stroke-width="2.6"/><circle cx="22" cy="17" r="5.2" fill="none" stroke="#2B3740" stroke-width=".9"/>';
-    return '<svg width="64" height="34" viewBox="0 0 44 34" aria-hidden="true">' + band + extra + gem + '</svg>';
+    if (id === 'halo') extra = '<circle cx="22" cy="17" r="10.5" fill="none" stroke="#2B3740" stroke-width="1.1" stroke-dasharray="1.4 1.6"/>';
+    if (id === 'pave') band = '<path d="M2 17 H13 M31 17 H42" stroke="#2B3740" stroke-width="1.4"/><g fill="none" stroke="#2B3740" stroke-width=".9"><circle cx="4" cy="17" r="1.6"/><circle cx="8" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.4"/><circle cx="32" cy="17" r="1.4"/><circle cx="36" cy="17" r="1.6"/><circle cx="40" cy="17" r="1.6"/></g>';
+    if (id === 'trilogia') extra = '<circle cx="9.5" cy="17" r="3.6" fill="#fff" stroke="#2B3740" stroke-width="1.2"/><circle cx="34.5" cy="17" r="3.6" fill="#fff" stroke="#2B3740" stroke-width="1.2"/>';
+    if (id === 'vintage') extra = '<circle cx="22" cy="17" r="9.6" fill="none" stroke="#2B3740" stroke-width="1.4" stroke-dasharray=".1 2.2" stroke-linecap="round"/>';
+    if (id === 'bisel') gem = '<circle cx="22" cy="17" r="8.5" fill="#fff" stroke="#2B3740" stroke-width="2.6"/><circle cx="22" cy="17" r="5.2" fill="none" stroke="#2B3740" stroke-width=".9"/>';
+    return '<svg width="60" height="32" viewBox="0 0 44 34" aria-hidden="true">' + band + extra + gem + '</svg>';
   }
-  function shapeIcon(s, size) {
-    size = size || 32;
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.d + '" fill="#fff" stroke="#2B3740" stroke-width="1.2" stroke-linejoin="round"/><path d="' + s.facets + '" fill="none" stroke="#2B3740" stroke-width=".55" opacity=".7"/></svg>';
+  function shapeIcon(s) {
+    return '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.d + '" fill="#fff" stroke="#2B3740" stroke-width="1.2" stroke-linejoin="round"/><path d="' + s.facets + '" fill="none" stroke="#2B3740" stroke-width=".55" opacity=".7"/></svg>';
   }
   function stoneIcon(stone) {
     var g = 'si' + (++uid);
-    return '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + stone.fill[0] + '"/><stop offset=".5" stop-color="' + stone.fill[1] + '"/><stop offset="1" stop-color="' + stone.fill[2] + '"/></linearGradient></defs><path d="M4 8 L8 3 H16 L20 8 L12 21Z" fill="url(#' + g + ')" stroke="#2B3740" stroke-width="1"/><path d="M4 8 H20 M8 3 L10 8 L12 3 L14 8 L16 3 M10 8 L12 21 L14 8" fill="none" stroke="#2B3740" stroke-width=".55" opacity=".7"/></svg>';
+    return '<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + stone.fill[0] + '"/><stop offset=".5" stop-color="' + stone.fill[1] + '"/><stop offset="1" stop-color="' + stone.fill[2] + '"/></linearGradient></defs><path d="M4 8 L8 3 H16 L20 8 L12 21Z" fill="url(#' + g + ')" stroke="#2B3740" stroke-width="1"/><path d="M4 8 H20 M8 3 L10 8 L12 3 L14 8 L16 3 M10 8 L12 21 L14 8" fill="none" stroke="#2B3740" stroke-width=".55" opacity=".7"/></svg>';
   }
   function metalDot(m) { return '<span class="metal-dot" style="background:radial-gradient(circle at 35% 30%,#fff,' + m.fill + ' 70%)">' + m.tag + '</span>'; }
 
-  /* ---------- detailed ring drawing ---------- */
-  var GEOM = {};
-  function geom(shape) {
-    if (GEOM[shape.id]) return GEOM[shape.id];
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
-    svg.style.position = 'absolute'; svg.style.visibility = 'hidden';
-    var path = document.createElementNS(ns, 'path'); path.setAttribute('d', shape.d); svg.appendChild(path); document.body.appendChild(svg);
-    var L = path.getTotalLength(), pts = [], n = 16, cx = 0, cy = 0;
-    for (var i = 0; i < n; i++) { var p = path.getPointAtLength(L * i / n); pts.push([p.x, p.y]); cx += p.x; cy += p.y; }
-    document.body.removeChild(svg);
-    GEOM[shape.id] = { pts: pts, c: [cx / n, cy / n] };
-    return GEOM[shape.id];
-  }
-  var GEMCOL = {
-    natural: { l: '#FFFFFF', m: '#DDE7EF', d: '#8FA3B4', e: '#7F93A5', t: '#F1F6FA' },
-    lab: { l: '#FFFFFF', m: '#E2EBF2', d: '#9AAEC0', e: '#8498AA', t: '#F3F8FB' },
-    esmeralda: { l: '#8CF0B9', m: '#1FA25C', d: '#0A5530', e: '#06401F', t: '#3CC27A' },
-    zafiro: { l: '#A9C6FA', m: '#2F63C0', d: '#132F70', e: '#0C2252', t: '#4F82DA' }
-  };
-  function P(pts) { return pts.map(function (p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join(' L '); }
-  function gemSVG(stoneId, shapeId, cx, cy, s) {
-    var shape = find(SHAPES, shapeId), g = geom(shape), C = GEMCOL[stoneId] || GEMCOL.natural, id = 'g' + (++uid);
-    var c = g.c, pts = g.pts, n = pts.length;
-    var tb = pts.map(function (p) { return [c[0] + (p[0] - c[0]) * 0.52, c[1] + (p[1] - c[1]) * 0.52]; });
-    var o = '<g transform="translate(' + cx + ' ' + cy + ') scale(' + s + ') translate(' + (-c[0]) + ' ' + (-c[1]) + ')">';
-    o += '<defs><radialGradient id="' + id + '" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="' + C.l + '"/><stop offset=".55" stop-color="' + C.m + '"/><stop offset="1" stop-color="' + C.d + '"/></radialGradient></defs>';
-    o += '<path d="' + shape.d + '" fill="url(#' + id + ')"/>';
-    for (var i = 0; i < n; i++) {
-      var a = pts[i], b = pts[(i + 1) % n], ta = tb[i], tbb = tb[(i + 1) % n];
-      var mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      var lightSide = (mid[1] < c[1] && mid[0] < c[0] + 3);
-      o += '<path d="M ' + P([a, b, tbb, ta]) + ' Z" fill="' + (i % 2 ? C.d : C.l) + '" opacity="' + (i % 2 ? (lightSide ? .18 : .38) : (lightSide ? .75 : .35)) + '"/>';
-      o += '<path d="M ' + P([ta, mid, tbb]) + '" fill="none" stroke="' + C.e + '" stroke-width=".18" opacity=".6"/>';
+  /* ---------- preview ---------- */
+  var lastSrc = '';
+  function renderPreview() {
+    var src = photo(), img = $('pimg');
+    if (src !== lastSrc) {
+      lastSrc = src;
+      img.classList.add('fade');
+      var pre = new Image();
+      pre.onload = function () { if (lastSrc === src) { img.src = src; img.classList.remove('fade'); } };
+      pre.src = src;
     }
-    o += '<path d="M ' + P(tb) + ' Z" fill="' + C.t + '" opacity=".55" stroke="' + C.e + '" stroke-width=".22"/>';
-    o += '<path d="' + shape.d + '" fill="none" stroke="' + C.e + '" stroke-width=".45"/>';
-    o += '<path d="M ' + (c[0] - 4) + ' ' + (c[1] - 3) + ' l 2.6 -1.4 l .9 2.4 Z" fill="#fff" opacity=".95"/><path d="M ' + (c[0] + 2.5) + ' ' + (c[1] + 2.2) + ' l 1.6 -.6 l .2 1.5 Z" fill="#fff" opacity=".7"/>';
-    return o + '</g>';
-  }
-  function ringSVG(style, metalId, stoneId, shapeId, carat, px) {
-    var m = find(METALS, metalId), id = 'm' + (++uid), fid = 'f' + uid;
-    stoneId = stoneId || 'natural'; shapeId = shapeId || 'redondo';
-    var k = 1.45 + (carat || 0.5) * 0.55;
-    var HX = 100, HY = 56, R = 10.2 * k;
-    var o = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + m.ring[0] + '"/><stop offset=".25" stop-color="' + m.ring[1] + '"/><stop offset=".5" stop-color="' + m.ring[2] + '"/><stop offset=".72" stop-color="' + m.ring[1] + '"/><stop offset="1" stop-color="' + m.ring[0] + '"/></linearGradient>' +
-      '<filter id="' + fid + '" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>';
-    var MG = 'url(#' + id + ')', dark = m.ring[2];
-    o += '<ellipse cx="100" cy="188" rx="52" ry="6" fill="rgba(0,0,0,.16)" filter="url(#' + fid + ')"/>';
-    /* inside of the band (back), then band */
-    o += '<ellipse cx="100" cy="129" rx="55" ry="51" fill="none" stroke="' + dark + '" stroke-width="9" opacity=".55"/>';
-    o += '<ellipse cx="100" cy="126" rx="58" ry="54" fill="none" stroke="' + MG + '" stroke-width="10"/>';
-    o += '<ellipse cx="100" cy="126" rx="63" ry="59" fill="none" stroke="' + dark + '" stroke-width=".8" opacity=".45"/>';
-    o += '<ellipse cx="100" cy="126" rx="53" ry="49" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>';
-    o += '<path d="M 48 104 A 58 54 0 0 1 82 74" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>';
-    o += '<path d="M 140 165 A 58 54 0 0 1 118 178" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>';
-    if (style === 'Vintage') {
-      for (var v = 0; v < 26; v++) { var av = (-165 + v * 6) * Math.PI / 180; o += '<circle cx="' + (100 + 63.5 * Math.cos(av)).toFixed(1) + '" cy="' + (126 + 59.5 * Math.sin(av)).toFixed(1) + '" r="1.1" fill="' + MG + '" stroke="' + dark + '" stroke-width=".3"/>'; }
-      o += '<path d="M 60 92 q 6 -8 12 -2 q -6 3 -3 8 M 140 92 q -6 -8 -12 -2 q 6 3 3 8" fill="none" stroke="' + dark + '" stroke-width=".8" opacity=".7"/>';
-    }
-    if (style === 'Pavé') {
-      for (var q = 0; q < 13; q++) { var ang = -168 + q * 13; if (ang > -112 && ang < -68) continue; var ap = ang * Math.PI / 180; o += gemSVG('natural', 'redondo', +(100 + 58 * Math.cos(ap)).toFixed(1), +(126 + 54 * Math.sin(ap)).toFixed(1), 0.2); }
-    }
-    /* shoulders rising to the head */
-    o += '<path d="M 74 80 C 82 76 88 72 ' + (HX - R * .55) + ' ' + (HY + R * .9) + ' L ' + (HX - R * .35) + ' ' + (HY + R * 1.05) + ' C 90 80 84 84 78 88 Z" fill="' + MG + '" stroke="' + dark + '" stroke-width=".5"/>';
-    o += '<path d="M 126 80 C 118 76 112 72 ' + (HX + R * .55) + ' ' + (HY + R * .9) + ' L ' + (HX + R * .35) + ' ' + (HY + R * 1.05) + ' C 110 80 116 84 122 88 Z" fill="' + MG + '" stroke="' + dark + '" stroke-width=".5"/>';
-    /* gallery under the stone */
-    o += '<path d="M ' + (HX - R * .7) + ' ' + (HY + R * .55) + ' Q ' + HX + ' ' + (HY + R * 1.15) + ' ' + (HX + R * .7) + ' ' + (HY + R * .55) + '" fill="none" stroke="' + MG + '" stroke-width="2.4"/>';
-    if (style === 'Tres piedras') {
-      var sx = R + 9 + 8 * k * .55, sk = k * .55;
-      [HX - sx, HX + sx].forEach(function (x) {
-        o += '<path d="M ' + (x - 6 * sk) + ' ' + (HY + 18) + ' L ' + (x - 8 * sk) + ' ' + (HY + 2) + ' M ' + (x + 6 * sk) + ' ' + (HY + 18) + ' L ' + (x + 8 * sk) + ' ' + (HY + 2) + '" stroke="' + MG + '" stroke-width="2" stroke-linecap="round"/>';
-        o += gemSVG(stoneId === 'esmeralda' || stoneId === 'zafiro' ? 'natural' : stoneId, shapeId, x, HY + 9, sk);
-        o += '<circle cx="' + (x - 7.5 * sk) + '" cy="' + (HY + 3) + '" r="1.6" fill="' + MG + '"/><circle cx="' + (x + 7.5 * sk) + '" cy="' + (HY + 3) + '" r="1.6" fill="' + MG + '"/>';
-      });
-    }
-    if (style === 'Halo') {
-      o += '<ellipse cx="' + HX + '" cy="' + HY + '" rx="' + (R + 3.6) + '" ry="' + (R + 3.6) + '" fill="none" stroke="' + MG + '" stroke-width="6"/>';
-      var cnt = Math.round((R + 3.6) * 2 * Math.PI / 5.2);
-      for (var hh = 0; hh < cnt; hh++) { var bh = hh / cnt * 2 * Math.PI; o += gemSVG('natural', 'redondo', +(HX + (R + 3.6) * Math.cos(bh)).toFixed(1), +(HY + (R + 3.6) * Math.sin(bh)).toFixed(1), 0.2); }
-    }
-    if (style === 'Bisel') {
-      o += '<g transform="translate(' + HX + ' ' + HY + ') scale(' + (k * 1.2) + ') translate(-12 -12)"><path d="' + find(SHAPES, shapeId).d + '" fill="' + MG + '" stroke="' + dark + '" stroke-width=".5"/></g>';
-      o += gemSVG(stoneId, shapeId, HX, HY, k * .92);
-    } else {
-      /* back prongs, stone, front prongs */
-      o += '<path d="M ' + (HX - R * .35) + ' ' + (HY + R * .6) + ' L ' + (HX - R * .3) + ' ' + (HY - R * .95) + ' M ' + (HX + R * .35) + ' ' + (HY + R * .6) + ' L ' + (HX + R * .3) + ' ' + (HY - R * .95) + '" stroke="' + dark + '" stroke-width="2" stroke-linecap="round" opacity=".55"/>';
-      o += gemSVG(stoneId, shapeId, HX, HY, k);
-      var pr = style === 'Solitario' ? 1 : 1;
-      o += '<path d="M ' + (HX - R * .78) + ' ' + (HY + R * .75) + ' Q ' + (HX - R * 1.08) + ' ' + HY + ' ' + (HX - R * .82) + ' ' + (HY - R * .62) + ' M ' + (HX + R * .78) + ' ' + (HY + R * .75) + ' Q ' + (HX + R * 1.08) + ' ' + HY + ' ' + (HX + R * .82) + ' ' + (HY - R * .62) + '" fill="none" stroke="' + MG + '" stroke-width="' + (2.6 * pr) + '" stroke-linecap="round"/>';
-      o += '<circle cx="' + (HX - R * .78) + '" cy="' + (HY - R * .66) + '" r="2.2" fill="' + MG + '" stroke="' + dark + '" stroke-width=".4"/><circle cx="' + (HX + R * .78) + '" cy="' + (HY - R * .66) + '" r="2.2" fill="' + MG + '" stroke="' + dark + '" stroke-width=".4"/>';
-    }
-    o += '<path d="M ' + (HX - R * 1.1) + ' ' + (HY - R * .9) + ' l 2 -5 l 2 5 l 5 2 l -5 2 l -2 5 l -2 -5 l -5 -2 Z" fill="#fff" opacity=".85" transform="scale(1)"/>';
-    return '<svg viewBox="26 14 148 186" width="' + (px || 180) + '" height="' + (px || 180) + '" style="width:100%;height:100%" role="img" aria-label="Anillo ' + style.toLowerCase() + '">' + o + '</svg>';
-  }
-
-  /* one real photo, recoloured for every metal and stone, used for every setting */
-  function photoFor(setting, metalId, stoneId) {
-    var gem = stoneId === 'esmeralda' ? 'esmeralda' : stoneId === 'zafiro' ? 'zafiro' : 'diamante';
-    return 'assets/img/solitario/' + metalId + '-' + gem + '.jpg';
-  }
-  function refNote(setting, shapeId) {
-    var parts = [];
-    if (setting && setting.style !== 'Solitario') parts.push(setting.style);
-    if (shapeId && shapeId !== 'redondo') parts.push('forma ' + find(SHAPES, shapeId).name.toLowerCase());
-    return parts.length ? 'Referencia · ' + parts.join(' · ') : '';
-  }
-  function photoImg(src, alt, note) { return '<img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' + (note ? '<span class="ref">' + esc(note) + '</span>' : ''); }
-
-  /* ---------- range slider ---------- */
-  function rangeBlock(key, lo, hi, curMin, curMax, unit) {
-    var a = curMin == null ? lo : curMin, b = curMax == null ? hi : curMax;
-    var pa = (a - lo) / (hi - lo) * 100, pb = (b - lo) / (hi - lo) * 100;
-    return '<div class="range"><div class="track"></div><div class="fill" style="left:calc(12px + (100% - 24px) * ' + (pa / 100) + ');right:calc(12px + (100% - 24px) * ' + (1 - pb / 100) + ')"></div>' +
-      '<input type="range" data-r="' + key + '" data-end="min" min="' + lo + '" max="' + hi + '" step="10000" value="' + a + '" aria-label="Precio mínimo">' +
-      '<input type="range" data-r="' + key + '" data-end="max" min="' + lo + '" max="' + hi + '" step="10000" value="' + b + '" aria-label="Precio máximo"></div>' +
-      '<div class="minmax"><label>$<input data-n="' + key + '" data-end="min" inputmode="numeric" value="' + num(a) + '"> ' + unit + '</label><span class="dash">—</span><label>$<input data-n="' + key + '" data-end="max" inputmode="numeric" value="' + num(b) + '"> ' + unit + '</label></div>';
+    $('ptag').textContent = find(STYLES, st.style).name + ' · ' + find(METALS, st.metal).name;
+    var ref = $('pref');
+    if (st.shape !== 'redondo') { ref.hidden = false; ref.textContent = 'Foto de referencia · se fabrica en forma ' + find(SHAPES, st.shape).name.toLowerCase(); }
+    else ref.hidden = true;
   }
 
   /* ---------- stepper ---------- */
   function renderSteps() {
-    var m = find(METALS, st.f1.metal);
-    var s1 = st.setting ? '<span class="sel"><b>' + esc(st.setting.name) + '</b> · ' + m.name + '</span>' : '';
-    var s2 = st.gem ? '<span class="sel"><b>' + find(STONES, st.gem.stone).short + ' ' + find(SHAPES, st.gem.shape).name.toLowerCase() + '</b> · ' + st.gem.carat + ' ct</span>' : '';
     var ring = '<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><circle cx="10" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 5 L8.5 2 H11.5 L13.5 5 L10 8.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
     var dia = '<svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M2 7 L6 2 H16 L20 7 L11 18Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    var items = [
-      [1, 'Elige una', 'Montura', ring, s1, !!st.setting],
-      [2, 'Elige una', 'Piedra', dia, s2, !!st.gem],
-      [3, 'Completa tu', 'Anillo', ring, '', false]
-    ];
+    var s1 = st.montura ? find(STYLES, st.style).name + ' · ' + find(METALS, st.metal).name : '';
+    var s2 = st.piedra ? find(STONES, st.stone).short + ' ' + find(SHAPES, st.shape).name.toLowerCase() + ' · ' + st.carat + ' ct' : '';
+    var items = [[1, 'Elige una', 'Montura', ring, s1, st.montura], [2, 'Elige una', 'Piedra', dia, s2, st.piedra], [3, 'Completa tu', 'Anillo', ring, '', false]];
     $('steps').innerHTML = items.map(function (x) {
-      var cls = 'step' + (st.step === x[0] ? ' on' : '') + (x[5] && st.step !== x[0] ? ' done' : '');
-      return '<button type="button" class="' + cls + '" data-go="' + x[0] + '"><span class="num">' + (x[5] && st.step !== x[0] ? '✓' : x[0]) + '</span><span class="txt"><span class="small">' + x[1] + '</span><span class="big">' + x[3] + x[2] + '</span>' + x[4] + '</span></button>';
+      var done = x[5] && st.step !== x[0];
+      return '<button type="button" class="step' + (st.step === x[0] ? ' on' : '') + (done ? ' done' : '') + '" data-go="' + x[0] + '"><span class="num">' + (done ? '✓' : x[0]) + '</span><span class="txt"><span class="small">' + x[1] + '</span><span class="big">' + x[3] + x[2] + '</span>' + (x[4] ? '<span class="sel">' + esc(x[4]) + '</span>' : '') + '</span></button>';
     }).join('');
   }
 
-  /* ---------- step 1: montura ---------- */
-  function view1() {
-    var f = st.f1;
-    var lo = 450000, hi = 2100000;
-    var list = SETTINGS.map(function (s) { return { s: s, p: settingPrice(s, f.metal) }; }).filter(function (x) {
-      return (!f.styles.length || f.styles.indexOf(x.s.style) >= 0) && (f.min == null || x.p >= f.min) && (f.max == null || x.p <= f.max);
-    }).sort(function (a, b) { return f.sort === 'asc' ? a.p - b.p : b.p - a.p; });
-    var active = f.styles.length + (f.min != null || f.max != null ? 1 : 0);
-    var h = toggle(active);
-    if (st.showFilters) {
-      h += '<div class="filters">';
-      h += '<div class="fgroup"><h3>Estilo</h3><div class="tiles">' + STYLES.map(function (x) { return '<button type="button" class="tile' + (f.styles.indexOf(x) >= 0 ? ' on' : '') + '" data-style="' + x + '">' + styleIcon(x) + x + '</button>'; }).join('') + '</div></div>';
-      h += '<div class="fgroup"><h3>Precio de la montura</h3>' + rangeBlock('p1', lo, hi, f.min, f.max, 'COP') + '</div>';
-      h += '<div class="fgroup"><h3>Metal</h3><div class="tiles">' + METALS.map(function (m) { return '<button type="button" class="tile' + (f.metal === m.id ? ' on' : '') + '" data-metal="' + m.id + '">' + metalDot(m) + m.name + '</button>'; }).join('') + '</div></div>';
-      h += '<div class="fgroup"><h3>Forma de la piedra</h3><div class="tiles">' + shapesTiles(f.shape, 'shape1') + '</div>' + moreBtn() + '</div>';
-      h += '</div>';
-    }
-    return h + '<div id="results">' + results1() + '</div>';
+  /* ---------- panels ---------- */
+  function panel1() {
+    var h = '<h2>Elige tu montura</h2><p class="sub">Escoge el estilo y el metal. La foto cambia con cada elección.</p>';
+    h += '<div class="group"><h3>Estilo <span>' + find(STYLES, st.style).name + '</span></h3><div class="tiles">' + STYLES.map(function (s) {
+      return '<button type="button" class="tile' + (st.style === s.id ? ' on' : '') + '" data-style="' + s.id + '">' + styleIcon(s.id) + s.name + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="group"><h3>Metal <span>' + find(METALS, st.metal).name + '</span></h3><div class="tiles m4">' + METALS.map(function (m) {
+      return '<button type="button" class="tile' + (st.metal === m.id ? ' on' : '') + '" data-metal="' + m.id + '">' + metalDot(m) + m.name + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="pricebox"><div class="ptotal"><span>Precio de la montura</span><b>' + cop(mountPrice()) + '</b></div><p class="note">Valor estimado de referencia, sin la piedra central.</p>';
+    h += '<button type="button" class="cta" data-next="2">Elegir esta montura →</button></div>';
+    return h;
   }
-  function results1() {
-    var f = st.f1;
-    var list = SETTINGS.map(function (s) { return { s: s, p: settingPrice(s, f.metal) }; }).filter(function (x) {
-      return (!f.styles.length || f.styles.indexOf(x.s.style) >= 0) && (f.min == null || x.p >= f.min) && (f.max == null || x.p <= f.max);
-    }).sort(function (a, b) { return f.sort === 'asc' ? a.p - b.p : b.p - a.p; });
-    var h = '<div class="bar"><span class="count">' + list.length + ' monturas</span>' + sortSel(f.sort) + '</div><div class="grid">';
-    h += list.length ? list.map(function (x) {
-      var on = st.setting && st.setting.id === x.s.id;
-      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-setting="' + x.s.id + '"><span class="pic photo">' + photoImg(photoFor(x.s, f.metal, 'natural'), x.s.name, refNote(x.s, f.shape)) + '</span><span class="body"><span class="name">' + x.s.name + '</span><span class="meta">' + x.s.style + ' · ' + find(METALS, f.metal).name + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta montura') + '</span></span></button>';
-    }).join('') : '<div class="empty">No hay monturas con esos filtros. Prueba ampliando el precio o quitando un estilo.</div>';
-    return h + '</div>';
+  function panel2() {
+    var h = '<h2>Elige tu piedra</h2><p class="sub">Escoge el tipo de piedra, su forma y su tamaño.</p>';
+    h += '<div class="group"><h3>Piedra <span>' + find(STONES, st.stone).name + '</span></h3><div class="tiles">' + STONES.map(function (s) {
+      return '<button type="button" class="tile' + (st.stone === s.id ? ' on' : '') + '" data-stone="' + s.id + '">' + stoneIcon(s) + s.name + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="group"><h3>Forma <span>' + find(SHAPES, st.shape).name + '</span></h3><div class="tiles">' + SHAPES.map(function (s) {
+      return '<button type="button" class="tile' + (st.shape === s.id ? ' on' : '') + '" data-shape="' + s.id + '">' + shapeIcon(s) + s.name + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="group"><h3>Quilates <span>' + st.carat + ' ct</span></h3><div class="pills">' + CARATS.map(function (c) {
+      return '<button type="button" class="pill' + (st.carat === c ? ' on' : '') + '" data-carat="' + c + '">' + c + ' ct</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="pricebox"><div class="prow"><span>Montura ' + find(STYLES, st.style).name.toLowerCase() + '</span><span>' + cop(mountPrice()) + '</span></div><div class="prow"><span>' + find(STONES, st.stone).short + ' ' + st.carat + ' ct</span><span>' + cop(stonePrice()) + '</span></div>';
+    h += '<div class="ptotal"><span>Total estimado</span><b>' + cop(mountPrice() + stonePrice()) + '</b></div><p class="note">Valor estimado de referencia.</p>';
+    h += '<button type="button" class="cta" data-next="3">Elegir esta piedra →</button></div>';
+    return h;
   }
-
-  /* ---------- step 2: piedra ---------- */
-  function view2() {
-    var f = st.f2;
-    var lo = 300000, hi = 26000000;
-    var list = CARATS.map(function (c, i) { return { c: c, p: gemPrice(f.stone, c), g: GRADES[i % GRADES.length] }; }).filter(function (x) {
-      return (f.min == null || x.p >= f.min) && (f.max == null || x.p <= f.max);
-    }).sort(function (a, b) { return f.sort === 'asc' ? a.p - b.p : b.p - a.p; });
-    var stone = find(STONES, f.stone), shape = find(SHAPES, f.shape);
-    var h = toggle((f.min != null || f.max != null) ? 1 : 0);
-    if (st.showFilters) {
-      h += '<div class="filters">';
-      h += '<div class="fgroup"><h3>Piedra</h3><div class="tiles">' + STONES.map(function (s) { return '<button type="button" class="tile' + (f.stone === s.id ? ' on' : '') + '" data-stone="' + s.id + '">' + stoneIcon(s) + s.name + '</button>'; }).join('') + '</div></div>';
-      h += '<div class="fgroup"><h3>Precio de la piedra</h3>' + rangeBlock('p2', lo, hi, f.min, f.max, 'COP') + '</div>';
-      h += '<div class="fgroup"><h3>Forma</h3><div class="tiles">' + shapesTiles(f.shape, 'shape2') + '</div>' + moreBtn() + '</div>';
-      h += '</div>';
-    }
-    return h + '<div id="results">' + results2() + '</div>';
-  }
-  function results2() {
-    var f = st.f2;
-    var list = CARATS.map(function (c, i) { return { c: c, p: gemPrice(f.stone, c), g: GRADES[i % GRADES.length] }; }).filter(function (x) {
-      return (f.min == null || x.p >= f.min) && (f.max == null || x.p <= f.max);
-    }).sort(function (a, b) { return f.sort === 'asc' ? a.p - b.p : b.p - a.p; });
-    var stone = find(STONES, f.stone), shape = find(SHAPES, f.shape);
-    var h = '<div class="bar"><span class="count">' + list.length + ' piedras · ' + stone.name + ' ' + shape.name.toLowerCase() + '</span>' + sortSel(f.sort) + '</div><div class="grid">';
-    var metal = st.f1.metal, style = st.setting ? st.setting.style : 'Solitario';
-    h += list.length ? list.map(function (x) {
-      var on = st.gem && st.gem.stone === f.stone && st.gem.shape === f.shape && st.gem.carat === x.c;
-      return '<button type="button" class="card' + (on ? ' on' : '') + '" data-pick-gem="' + x.c + '"><span class="pic photo">' + photoImg(photoFor(st.setting, metal, f.stone), 'Anillo', refNote(st.setting, f.shape)) + '</span><span class="body"><span class="name">' + stone.short + ' ' + shape.name.toLowerCase() + ' · ' + x.c.toFixed(2) + ' ct</span><span class="meta">Talla ' + x.g.toLowerCase() + '</span><span class="price">' + cop(x.p) + '</span><span class="choose">' + (on ? 'Elegida ✓ Continuar' : 'Elegir esta piedra') + '</span></span></button>';
-    }).join('') : '<div class="empty">No hay piedras en ese rango de precio.</div>';
-    return h + '</div>';
-  }
-
-  /* ---------- step 3: completa ---------- */
-  function view3() {
-    if (!st.setting) { st.step = 1; return view1(); }
-    if (!st.gem) { st.step = 2; return view2(); }
-    var m = find(METALS, st.f1.metal), stone = find(STONES, st.gem.stone), shape = find(SHAPES, st.gem.shape);
-    var sp = settingPrice(st.setting, m.id), gp = gemPrice(st.gem.stone, st.gem.carat), total = sp + gp;
-    var gemName = stone.name + ' ' + shape.name.toLowerCase() + ', ' + st.gem.carat.toFixed(2) + ' ct';
-    var msg = 'Hola LOPA, quiero este anillo: montura ' + st.setting.name + ' en ' + m.name + ', ' + gemName + '. Talla: ' + (st.size || 'no sé mi talla') + (st.engraving ? '. Grabado: ' + st.engraving : '') + '. Total estimado: ' + cop(total) + '.';
+  function panel3() {
+    var m = find(METALS, st.metal), sty = find(STYLES, st.style), stone = find(STONES, st.stone), shape = find(SHAPES, st.shape);
+    var mp = mountPrice(), sp = stonePrice(), total = mp + sp;
+    var gemName = stone.name + ' ' + shape.name.toLowerCase() + ', ' + st.carat + ' ct';
+    var msg = 'Hola LOPA, quiero este anillo: montura ' + sty.name.toLowerCase() + ' en ' + m.name + ', ' + gemName + '. Talla: ' + (st.size || 'no sé mi talla') + (st.engraving ? '. Grabado: ' + st.engraving : '') + '. Total estimado: ' + cop(total) + '.';
     var link = window.lopaWaLink ? window.lopaWaLink(msg) : 'https://wa.me/?text=' + encodeURIComponent(msg);
-    return '<div class="final"><div class="show photo">' + photoImg(photoFor(st.setting, m.id, st.gem.stone), 'Tu anillo LOPA', refNote(st.setting, st.gem.shape)) + '</div><div>' +
-      '<h2>Tu anillo LOPA</h2><p style="margin:0;color:#5B6770">Revisa tu diseño y te lo confirmamos por WhatsApp.</p>' +
-      '<div class="lines"><div class="line"><span>' + esc(st.setting.name) + '<small>Montura ' + st.setting.style.toLowerCase() + ' · ' + m.name + '</small></span><span style="text-align:right">' + cop(sp) + '<br><button type="button" data-go="1">Cambiar</button></span></div>' +
-      '<div class="line"><span>' + esc(gemName) + '<small>Piedra central</small></span><span style="text-align:right">' + cop(gp) + '<br><button type="button" data-go="2">Cambiar</button></span></div></div>' +
-      '<div class="total"><span>Total estimado</span><b>' + cop(total) + '</b></div><p class="note">Valor estimado de referencia. Te confirmamos el precio final por WhatsApp.</p>' +
-      '<label class="field">Talla del anillo<select id="size"><option value="">No sé mi talla</option>' + SIZES.map(function (z) { return '<option' + (st.size === z ? ' selected' : '') + '>' + z + '</option>'; }).join('') + '</select></label>' +
-      '<label class="field">Grabado (opcional)<input id="engraving" maxlength="20" placeholder="Ej.: iniciales o una fecha" value="' + esc(st.engraving) + '"></label>' +
-      '<a class="cta" id="wa" href="' + link + '" target="_blank" rel="noopener">Solicitar por WhatsApp</a><a class="ghost" href="index.html#contacto">Agendar cita en el taller</a></div></div>';
-  }
-
-  /* ---------- shared bits ---------- */
-  function activeCount() {
-    if (st.step === 1) return st.f1.styles.length + (st.f1.min != null || st.f1.max != null ? 1 : 0);
-    return (st.f2.min != null || st.f2.max != null) ? 1 : 0;
-  }
-  function toggle(n) {
-    return '<div class="ftoggle"><button type="button" data-toggle="1">' + (st.showFilters ? '︿ Ocultar filtros' : '﹀ Mostrar filtros') + ' (' + n + ')</button></div>';
-  }
-  function shapesTiles(cur, key) {
-    var list = st.moreShapes ? SHAPES : SHAPES.slice(0, 6);
-    return list.map(function (s) { return '<button type="button" class="tile' + (cur === s.id ? ' on' : '') + '" data-' + key + '="' + s.id + '">' + shapeIcon(s) + s.name + '</button>'; }).join('');
-  }
-  function moreBtn() { return '<button type="button" class="more" data-more="1">' + (st.moreShapes ? '︿ Menos formas' : '﹀ Más formas') + '</button>'; }
-  function sortSel(v) {
-    return '<label class="sort">Orden:<select id="sort"><option value="asc"' + (v === 'asc' ? ' selected' : '') + '>Precio: menor a mayor</option><option value="desc"' + (v === 'desc' ? ' selected' : '') + '>Precio: mayor a menor</option></select></label>';
+    var h = '<h2>Tu anillo LOPA</h2><p class="sub">Revisa tu diseño y te lo confirmamos por WhatsApp.</p>';
+    h += '<div class="lines"><div class="line"><span>Montura ' + sty.name.toLowerCase() + '<small>' + m.name + '</small></span><span style="text-align:right">' + cop(mp) + '<br><button type="button" data-go="1">Cambiar</button></span></div>';
+    h += '<div class="line"><span>' + esc(gemName) + '<small>Piedra central</small></span><span style="text-align:right">' + cop(sp) + '<br><button type="button" data-go="2">Cambiar</button></span></div></div>';
+    h += '<div class="ptotal"><span>Total estimado</span><b>' + cop(total) + '</b></div><p class="note">Valor estimado de referencia. Te confirmamos el precio final por WhatsApp.</p>';
+    h += '<label class="field">Talla del anillo<select id="size"><option value="">No sé mi talla</option>' + SIZES.map(function (z) { return '<option' + (st.size === z ? ' selected' : '') + '>' + z + '</option>'; }).join('') + '</select></label>';
+    h += '<label class="field">Grabado (opcional)<input id="engraving" maxlength="20" placeholder="Ej.: iniciales o una fecha" value="' + esc(st.engraving) + '"></label>';
+    h += '<a class="cta" id="wa" href="' + link + '" target="_blank" rel="noopener">Solicitar por WhatsApp</a><a class="ghost" href="index.html#contacto">Agendar cita en el taller</a>';
+    return h;
   }
 
   function render() {
     renderSteps();
-    $('view').innerHTML = st.step === 1 ? view1() : st.step === 2 ? view2() : view3();
+    renderPreview();
+    $('panel').innerHTML = st.step === 1 ? panel1() : st.step === 2 ? panel2() : panel3();
   }
-  function go(n) { st.step = n; render(); window.scrollTo({ top: $('steps').offsetTop - 12, behavior: 'smooth' }); }
+  function go(n) {
+    if (n >= 2) st.montura = true;
+    if (n >= 3) st.piedra = true;
+    st.step = n; render();
+    if (window.innerWidth < 900) window.scrollTo({ top: $('steps').offsetTop - 10, behavior: 'smooth' });
+  }
 
-  /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
     var d = b.dataset;
-    if (d.go) {
-      var n = Number(d.go);
-      if (n === 2 && !st.setting) n = 1;
-      if (n === 3 && (!st.setting || !st.gem)) n = st.setting ? 2 : 1;
-      return go(n);
-    }
-    if (d.toggle) { st.showFilters = !st.showFilters; return render(); }
-    if (d.more) { st.moreShapes = !st.moreShapes; return render(); }
-    if (d.style) { var i = st.f1.styles.indexOf(d.style); if (i >= 0) st.f1.styles.splice(i, 1); else st.f1.styles.push(d.style); return render(); }
-    if (d.metal) { st.f1.metal = d.metal; return render(); }
-    if (d.shape1) { st.f1.shape = d.shape1; st.f2.shape = d.shape1; return render(); }
-    if (d.shape2) { st.f2.shape = d.shape2; return render(); }
-    if (d.stone) { st.f2.stone = d.stone; return render(); }
-    if (d.pickSetting) {
-      var s = find(SETTINGS, d.pickSetting);
-      if (st.setting && st.setting.id === s.id) return go(st.gem ? 3 : 2);
-      st.setting = s; return go(st.gem ? 3 : 2);
-    }
-    if (d.pickGem) {
-      var c = Number(d.pickGem);
-      st.gem = { stone: st.f2.stone, shape: st.f2.shape, carat: c };
-      return go(3);
-    }
+    if (d.go) { var n = Number(d.go); if (n === 2 && !st.montura) n = 1; if (n === 3 && !st.piedra) n = st.montura ? 2 : 1; return go(n); }
+    if (d.next) return go(Number(d.next));
+    if (d.style) { st.style = d.style; return render(); }
+    if (d.metal) { st.metal = d.metal; return render(); }
+    if (d.stone) { st.stone = d.stone; return render(); }
+    if (d.shape) { st.shape = d.shape; return render(); }
+    if (d.carat) { st.carat = Number(d.carat); return render(); }
   });
-  function setRange(key, end, val) {
-    var f = key === 'p1' ? st.f1 : st.f2;
-    var lo = key === 'p1' ? 450000 : 300000, hi = key === 'p1' ? 2100000 : 26000000;
-    val = Math.max(lo, Math.min(hi, val));
-    if (end === 'min') { f.min = val <= lo ? null : Math.min(val, f.max == null ? hi : f.max); }
-    else { f.max = val >= hi ? null : Math.max(val, f.min == null ? lo : f.min); }
-  }
+  document.addEventListener('change', function (e) { if (e.target.id === 'size') { st.size = e.target.value; render(); } });
   document.addEventListener('input', function (e) {
-    var t = e.target;
-    if (t.dataset.r) {
-      var key = t.dataset.r, f = key === 'p1' ? st.f1 : st.f2;
-      var lo = Number(t.min), hi = Number(t.max);
-      var other = document.querySelector('input[data-r="' + key + '"][data-end="' + (t.dataset.end === 'min' ? 'max' : 'min') + '"]');
-      var v = Number(t.value), ov = Number(other.value);
-      if (t.dataset.end === 'min' && v > ov) { v = ov; t.value = v; }
-      if (t.dataset.end === 'max' && v < ov) { v = ov; t.value = v; }
-      setRange(key, t.dataset.end, v);
-      var a = f.min == null ? lo : f.min, b = f.max == null ? hi : f.max;
-      var fill = t.parentNode.querySelector('.fill');
-      fill.style.left = 'calc(12px + (100% - 24px) * ' + ((a - lo) / (hi - lo)) + ')';
-      fill.style.right = 'calc(12px + (100% - 24px) * ' + (1 - (b - lo) / (hi - lo)) + ')';
-      document.querySelector('input[data-n="' + key + '"][data-end="min"]').value = num(a);
-      document.querySelector('input[data-n="' + key + '"][data-end="max"]').value = num(b);
-      $('results').innerHTML = st.step === 1 ? results1() : results2();
-      var tg = document.querySelector('[data-toggle]');
-      if (tg) tg.textContent = '︿ Ocultar filtros (' + activeCount() + ')';
+    if (e.target.id === 'engraving') {
+      st.engraving = e.target.value;
+      var pos = e.target.selectionStart; render(); var f = $('engraving'); f.focus(); f.setSelectionRange(pos, pos);
     }
-    if (t.id === 'engraving') {
-      st.engraving = t.value;
-      var pos = t.selectionStart; render(); var f2 = $('engraving'); f2.focus(); f2.setSelectionRange(pos, pos);
-    }
-  });
-  document.addEventListener('change', function (e) {
-    var t = e.target;
-    if (t.dataset.n) { setRange(t.dataset.n, t.dataset.end, Number(String(t.value).replace(/\D/g, '')) || 0); render(); }
-    if (t.id === 'sort') { (st.step === 1 ? st.f1 : st.f2).sort = t.value; render(); }
-    if (t.id === 'size') { st.size = t.value; render(); }
   });
 
+  /* warm the cache for the other styles in the current metal */
+  setTimeout(function () { STYLES.forEach(function (s) { var i = new Image(); i.src = 'assets/img/estilos/' + s.id + '-' + st.metal + '-diamante.jpg'; }); }, 1200);
   render();
 })();
 </script>
