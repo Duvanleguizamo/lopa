@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOPA Joyería – Anillos y joyas hechas a mano</title>
+<meta name="description" content="LOPA Joyería: anillos de compromiso, argollas y joyas hechas a mano. Diseña tu anillo en 3 pasos.">
+<meta property="og:title" content="LOPA Joyería">
+<meta property="og:description" content="Anillos de compromiso y joyas hechas a mano. Diseña tu anillo en 3 pasos.">
+<meta property="og:image" content="assets/img/estuche-cerrado.png">
+<meta name="theme-color" content="#12110F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12110F}
+a{color:#E3C58C;text-decoration:none}a:hover{color:#F3DDB0}
+.ph{background:repeating-linear-gradient(135deg,#1E1C19 0 14px,#22201C 14px 28px)}
+.stage{position:relative;width:444px;height:500px;perspective:1200px;perspective-origin:50% 30%;flex:none}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+.appear{animation:appear 1s ease .2s both}
+@keyframes lpClosed{0%{opacity:0;transform:none}24%,68%{opacity:1;transform:none}82%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-18px)}}
+.lp-closed{animation:lpClosed 2.5s ease-in-out both}
+.ob{animation:appear .5s ease 2s both}
+@keyframes lift{0%{opacity:0;transform:scaleY(.3);filter:brightness(.7)}15%{opacity:1}100%{opacity:1;transform:scaleY(1);filter:brightness(1)}}
+.lid{transform-origin:50% 88%;animation:lift 1.3s cubic-bezier(.15,.75,.25,1) 2s both}
+@keyframes burst{0%{opacity:0;transform:scale(.6)}35%{opacity:.9}100%{opacity:0;transform:scale(1.3)}}
+.burst{pointer-events:none;animation:burst 1.4s ease-out 2.1s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.glow{animation:fade 2s ease 2.4s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1}}
+.up{animation:up 1.2s ease both}
+.hot{animation:fade 1s ease 3.6s both}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(246,227,180,.75)}100%{box-shadow:0 0 0 18px rgba(246,227,180,0)}}
+.pulse{animation:pulse 1.8s ease-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.4s ease-in-out infinite both}
+@keyframes sh{to{background-position:-200% 0}}
+.gold{background:linear-gradient(100deg,#B8904A 25%,#F6E3B4 45%,#C9A15C 65%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.2s ease 3.2s both,sh 7s linear infinite}
+@media (max-width:500px){.stage{transform:scale(.72);margin:-70px -62px -70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.lp-closed,.burst{display:none}}
+html{scroll-behavior:smooth}
+*{-webkit-tap-highlight-color:transparent}
+.pill{background:transparent;color:#CFC7B8;border:1px solid #4A453D;padding:10px 18px;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.pill.on{background:#E3C58C;color:#12110F;border-color:#E3C58C}
+.btn-line{border:1px solid #4A453D;color:#EDE7DC;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px}
+.btn-gold{background:#E3C58C;color:#12110F;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px;font-weight:600}
+.btn-gold:hover{color:#12110F;background:#F0D49E}
+@media (max-width:700px){header nav{display:none!important}section h2{font-size:38px!important}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #EDE7DC; background: #12110F; min-height: 100vh">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#inicio" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; letter-spacing: 0.12em; color: #EDE7DC">LOPA</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; letter-spacing: 0.04em">
+<a href="#colecciones" style="color: #CFC7B8">Colecciones</a>
+<a href="#anillos" style="color: #CFC7B8">Anillos</a>
+<a href="#destacados" style="color: #CFC7B8">Tienda</a>
+<a href="disena-tu-anillo.html" style="color: #E3C58C">Diseña tu anillo</a>
+<a href="#taller" style="color: #CFC7B8">Nuestro taller</a>
+<a href="#contacto" style="color: #CFC7B8">Contacto</a>
+</nav>
+<a href="#contacto" style="border: 1px solid #E3C58C; padding: 12px 22px; font-size: 14px; border-radius: 999px; min-height: 20px">Agendar cita</a>
+</header>
+
+<section id="inicio" style="position: relative; overflow: hidden; padding: 16px 24px 88px; display: flex; flex-direction: column; align-items: center; text-align: center; background: radial-gradient(circle at 50% 36%, #2B2416 0%, #12110F 58%)">
+<div class="stage">
+<div class="glow" style="position: absolute; left: 32px; top: 110px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(246,227,180,0.26), rgba(246,227,180,0) 65%)"></div>
+<div class="appear" style="position: absolute; left: 70px; top: 455px; width: 340px; height: 50px; border-radius: 50%; background: rgba(0,0,0,0.8); filter: blur(16px)"></div>
+<img class="ob" src="assets/img/estuche-base.png" alt="" style="position: absolute; left: 0; top: 262px; width: 444px; height: 238px">
+<img class="lid" src="assets/img/estuche-tapa.png" alt="Estuche LOPA abierto con anillos" style="position: absolute; left: 0; top: 0; width: 444px; height: 306px">
+<div class="burst" style="opacity: 0; position: absolute; left: 92px; top: 200px; width: 300px; height: 220px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,246,220,0.85), rgba(255,246,220,0) 65%)"></div>
+<div class="lp-closed" style="opacity: 0; position: absolute; left: 0; top: 150px; width: 444px; height: 350px">
+<img src="assets/img/estuche-cerrado.png" alt="Estuche LOPA cerrado" style="position: absolute; inset: 0; width: 444px; height: 350px">
+</div>
+<svg viewBox="0 0 444 500" aria-hidden="true" style="position: absolute; inset: 0; width: 444px; height: 500px; pointer-events: none">
+<path class="tw" d="M300 300 L302.5 308 L311 310.5 L302.5 313 L300 321 L297.5 313 L289 310.5 L297.5 308Z" fill="#FFFFFF" style="animation-delay: 3.3s"></path>
+<path class="tw" d="M200 286 L202 292 L208 294 L202 296 L200 302 L198 296 L192 294 L198 292Z" fill="#F6E3B4" style="animation-delay: 4.1s"></path>
+<path class="tw" d="M340 322 L342 328 L348 330 L342 332 L340 338 L338 332 L332 330 L338 328Z" fill="#FFFFFF" style="animation-delay: 4.9s"></path>
+</svg>
+<a href="disena-tu-anillo.html" class="hot" aria-label="Arma tu anillo" style="position: absolute; left: 256px; top: 256px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><span class="pulse" style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #F6E3B4; background: rgba(246,227,180,0.35)"></span></a>
+<a href="disena-tu-anillo.html" class="hot" style="position: absolute; left: 308px; top: 262px; padding: 8px 14px; border-radius: 999px; background: rgba(18,17,15,0.85); border: 1px solid #C9A15C; font-size: 13px; color: #F3DDB0; white-space: nowrap">Arma tu anillo →</a>
+</div>
+<h1 class="gold" style="margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(64px, 9vw, 120px); line-height: 0.95; letter-spacing: 0.18em; padding-left: 0.18em">LOPA</h1>
+<p class="up" style="margin: 16px 0 0; font-size: 13px; letter-spacing: 0.4em; color: #E3C58C; animation-delay: 3.4s">JOYERÍA HECHA A MANO</p>
+<p class="up" style="margin: 14px 0 0; max-width: 520px; font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1.35; color: #CFC7B8; animation-delay: 3.6s">Piezas que se quedan contigo <em>para siempre</em>.</p>
+<div class="up" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 28px; animation-delay: 3.8s">
+<a href="#anillos" style="background: #E3C58C; color: #12110F; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 15px">Ver todos los anillos</a>
+<a href="disena-tu-anillo.html" style="border: 1px solid #4A453D; color: #EDE7DC; padding: 16px 28px; border-radius: 999px; font-size: 15px">Arma tu anillo</a>
+</div>
+<a href="#anillos" class="up" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.3em; color: #8F887B; animation-delay: 4.2s">DESLIZA<span style="width: 1px; height: 40px; background: linear-gradient(#E3C58C, rgba(227,197,140,0))"></span></a>
+</section>
+
+<section id="anillos" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; color: #E3C58C">COMPROMISO Y MATRIMONIO</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 48px">Todos los anillos</h2>
+</div>
+<div id="ring-filters" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+</div>
+<div id="rings" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px"></div>
+</section>
+
+<section id="colecciones" style="border-top: 1px solid #2A2722; border-bottom: 1px solid #2A2722">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 48px">Colecciones</h2>
+<div id="collections" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px"></div>
+</div>
+</section>
+
+<section id="destacados" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 48px">Piezas destacadas</h2>
+<div id="filters" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+</div>
+<div id="products" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px"></div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px">
+<div style="border: 1px solid #4A453D; border-radius: 16px; padding: 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; color: #E3C58C">ANILLOS DE COMPROMISO</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; line-height: 1.1">Diseña tu anillo en 3 pasos</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B9B1A3">Elige la montura y el metal, la forma y los quilates de la piedra, y mira el precio al instante.</p>
+</div>
+<a href="disena-tu-anillo.html" style="background: #E3C58C; color: #12110F; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 15px">Empezar a diseñar →</a>
+</div>
+</section>
+
+<section id="taller" style="background: #1A1815">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="ph" style="flex: 1 1 400px; height: 440px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7D766A; font-size: 14px">[Foto del taller / manos trabajando]</div>
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; color: #E3C58C">NUESTRO TALLER</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 48px; line-height: 1.1">Cada pieza pasa por nuestras manos</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #B9B1A3">[Cuenta aquí tu historia: desde cuándo haces joyas, qué materiales usas y qué hace especial tu trabajo.]</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #EDE7DC">Hecho a mano</span><span style="font-size: 13px; color: #A49C8E">Pieza por pieza</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #EDE7DC">Por encargo</span><span style="font-size: 13px; color: #A49C8E">Diseños a tu medida</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #EDE7DC">Garantía</span><span style="font-size: 13px; color: #A49C8E">[Tus condiciones]</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contacto" style="max-width: 860px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 52px; line-height: 1.1">¿Buscas algo especial?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #B9B1A3">Escríbenos para pedidos, piezas personalizadas o anillos de compromiso.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 8px">
+<a href="#contacto" style="background: #E3C58C; color: #12110F; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 15px">Escribir por WhatsApp</a>
+<a href="#contacto" style="border: 1px solid #4A453D; color: #EDE7DC; padding: 16px 28px; border-radius: 999px; font-size: 15px">[tu@correo.com]</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #2A2722">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; color: #8F887B">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; letter-spacing: 0.12em; color: #CFC7B8">LOPA</span>
+<span>[Ciudad, dirección] · [Instagram] · [Teléfono]</span>
+</div>
+</footer>
+</div>
+<script>
+(function () {
+  var RINGS = [
+    { name: 'Esmeralda entrelazado', style: 'Pavé', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
+    { name: 'Esmeralda cinco piedras', style: 'Cinco piedras', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
+    { name: 'Solitario clásico', style: 'Solitario', metal: 'Oro amarillo 18k' },
+    { name: 'Solitario garras pétalo', style: 'Solitario', metal: 'Oro blanco 18k' },
+    { name: 'Halo redondo', style: 'Halo', metal: 'Oro blanco 18k' },
+    { name: 'Halo ovalado', style: 'Halo', metal: 'Oro rosado 18k' },
+    { name: 'Pavé delicado', style: 'Pavé', metal: 'Oro amarillo 18k' },
+    { name: 'Trilogía', style: 'Tres piedras', metal: 'Platino' },
+    { name: 'Milgrain antiguo', style: 'Vintage', metal: 'Oro rosado 18k' },
+    { name: 'Argollas de matrimonio', style: 'Argollas', metal: 'Oro 18k' }
+  ];
+  var RING_CATS = ['Todos', 'Esmeraldas', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Argollas'];
+  var PRODUCTS = [
+    { name: 'Anillo esmeralda entrelazado', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
+    { name: 'Anillo esmeralda cinco piedras', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
+    { name: 'Anillo solitario', material: 'Oro 18k', cat: 'Anillos' },
+    { name: 'Argollas de matrimonio', material: 'Oro 18k', cat: 'Anillos' },
+    { name: 'Collar gota', material: 'Plata 925', cat: 'Collares' },
+    { name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares' },
+    { name: 'Aretes de perla', material: 'Plata 925 y perla', cat: 'Aretes' },
+    { name: 'Pulsera eslabón', material: 'Plata 925', cat: 'Pulseras' }
+  ];
+  var CATS = ['Todo', 'Anillos', 'Collares', 'Aretes', 'Pulseras'];
+  var state = { ring: 'Todos', cat: 'Todo' };
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pill(label, on) {
+    return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-v="' + esc(label) + '">' + esc(label) + '</button>';
+  }
+  function photo(p, ratio, label) {
+    return p.img
+      ? '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" style="display:block;width:100%;aspect-ratio:' + ratio + ';object-fit:cover;border-radius:10px;background:#FFFFFF">'
+      : '<div class="ph" style="aspect-ratio:' + ratio + ';border-radius:10px;display:flex;align-items:center;justify-content:center;color:#7D766A;font-size:13px">[' + label + ']</div>';
+  }
+  function render() {
+    document.getElementById('ring-filters').innerHTML = RING_CATS.map(function (c) { return pill(c, c === state.ring); }).join('');
+    document.getElementById('rings').innerHTML = RINGS.filter(function (r) {
+      return state.ring === 'Todos' || r.style === state.ring || r.cat === state.ring;
+    }).map(function (r) {
+      return '<article style="display:flex;flex-direction:column;gap:10px">' + photo(r, '1 / 1', 'Foto del anillo') +
+        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(r.name) + '</h3><span style="font-size:15px;color:#E3C58C;white-space:nowrap">[TU PRECIO]</span></div>' +
+        '<p style="margin:0;font-size:14px;color:#A49C8E">' + esc(r.style) + ' · ' + esc(r.metal) + '</p>' +
+        '<div style="display:flex;gap:8px;margin-top:4px"><a href="disena-tu-anillo.html" class="btn-line" style="flex:1">Personalizar</a><a href="#contacto" class="btn-gold" style="flex:1">Lo quiero</a></div></article>';
+    }).join('');
+    document.getElementById('collections').innerHTML = CATS.slice(1).map(function (n) {
+      return '<a href="#destacados" data-cat="' + n + '" style="display:flex;flex-direction:column;gap:14px;color:#EDE7DC"><div class="ph" style="height:300px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#7D766A;font-size:13px">[Foto: ' + n + ']</div><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:\'Cormorant Garamond\',serif;font-size:26px">' + n + '</span><span style="font-size:13px;color:#E3C58C">Ver →</span></div></a>';
+    }).join('');
+    document.getElementById('filters').innerHTML = CATS.map(function (c) { return pill(c, c === state.cat); }).join('');
+    document.getElementById('products').innerHTML = PRODUCTS.filter(function (p) {
+      return state.cat === 'Todo' || p.cat === state.cat;
+    }).map(function (p) {
+      return '<article style="display:flex;flex-direction:column;gap:12px">' + photo(p, '4 / 5', 'Foto del producto') +
+        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:17px">' + esc(p.name) + '</h3><span style="font-size:15px;color:#E3C58C;white-space:nowrap">[TU PRECIO]</span></div>' +
+        '<p style="margin:0;font-size:14px;color:#A49C8E">' + esc(p.material) + '</p><a href="#contacto" class="btn-line" style="margin-top:4px">Lo quiero</a></article>';
+    }).join('');
+  }
+  document.getElementById('ring-filters').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) { state.ring = b.getAttribute('data-v'); render(); }
+  });
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) { state.cat = b.getAttribute('data-v'); render(); }
+  });
+  document.getElementById('collections').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-cat]'); if (a) { state.cat = a.getAttribute('data-cat'); render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

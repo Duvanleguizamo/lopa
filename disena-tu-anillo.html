@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseña tu anillo – LOPA Joyería</title>
+<meta name="description" content="Diseña tu anillo de compromiso LOPA: elige montura, metal, piedra y quilates, y mira el precio al instante.">
+<meta name="theme-color" content="#12110F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12110F;color:#EDE7DC;font-family:Inter,system-ui,sans-serif}
+a{color:#E3C58C;text-decoration:none}a:hover{color:#F3DDB0}
+button,select,input{font-family:Inter,system-ui,sans-serif}
+button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.serif{font-family:'Cormorant Garamond',serif}
+.label{margin:0;font-size:14px;letter-spacing:.16em;color:#CFC7B8;font-weight:500}
+.group{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:transparent;color:#CFC7B8;border:1px solid #4A453D;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.pill.on{background:#E3C58C;color:#12110F;border-color:#E3C58C}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.card{background:#1A1815;border:1px solid #2A2722;border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#EDE7DC;font-size:14px}
+.card.on{border-color:#E3C58C}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border-radius:12px;text-align:left;background:#1A1815;color:#EDE7DC;border:1px solid #2A2722}
+.step.on{background:#E3C58C;color:#12110F;border-color:#E3C58C}
+.cta{background:#E3C58C;color:#12110F;border:0;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;display:inline-block}
+.cta:hover{color:#12110F;background:#F0D49E}
+.ghost{background:transparent;color:#EDE7DC;border:1px solid #4A453D;padding:16px 24px;border-radius:999px;font-size:15px;display:inline-block}
+.field{max-width:360px;min-height:44px;box-sizing:border-box;background:#1A1815;color:#EDE7DC;border:1px solid #4A453D;border-radius:8px;padding:0 12px;font-size:15px}
+.sum{display:flex;justify-content:space-between;gap:12px}
+.sum span:first-child{color:#A49C8E}
+@media (max-width:700px){.steps{grid-template-columns:1fr!important}.two{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="index.html" class="serif" style="font-size:30px;font-weight:600;letter-spacing:.12em;color:#EDE7DC">LOPA</a>
+<a href="index.html" style="font-size:14px;color:#CFC7B8">← Volver a la tienda</a>
+</header>
+
+<section class="wrap" style="padding-top:16px;padding-bottom:32px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:13px;letter-spacing:.24em;color:#E3C58C">ANILLOS DE COMPROMISO</p>
+<h1 class="serif" style="margin:0;font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.05">Diseña tu anillo</h1>
+<p style="margin:0;font-size:16px;color:#B9B1A3">Elige la montura, la piedra y revisa tu diseño. Te ayudamos con el resto en el taller.</p>
+</section>
+
+<nav aria-label="Pasos" class="wrap steps" id="steps" style="padding-bottom:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></nav>
+
+<main class="wrap" style="padding-bottom:96px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<aside style="flex:1 1 340px;background:#1A1815;border:1px solid #2A2722;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<svg id="preview" viewBox="0 0 120 120" role="img" aria-label="Vista previa de tu anillo" style="width:100%;max-width:320px;align-self:center"></svg>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div class="sum"><span>Montura</span><span id="s-setting"></span></div>
+<div class="sum"><span>Metal</span><span id="s-metal"></span></div>
+<div class="sum"><span>Piedra</span><span id="s-stone"></span></div>
+<div style="height:1px;background:#2A2722;margin:6px 0"></div>
+<div class="sum" style="align-items:baseline"><span>Total estimado</span><span id="s-total" class="serif" style="font-size:32px;color:#E3C58C"></span></div>
+<p style="margin:0;font-size:12px;color:#8F887B">Precios de ejemplo. Reemplázalos por los tuyos.</p>
+</div>
+</aside>
+<div id="panel" style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px"></div>
+</main>
+
+<script>
+(function () {
+  var METALS = [
+    { id: 'amarillo', name: 'Oro amarillo 18k', hex: '#D9B45A', mult: 1 },
+    { id: 'blanco', name: 'Oro blanco 18k', hex: '#D6D6D2', mult: 1 },
+    { id: 'rosado', name: 'Oro rosado 18k', hex: '#D9967A', mult: 1 },
+    { id: 'platino', name: 'Platino', hex: '#B9BEC4', mult: 1.35 }
+  ];
+  var SETTINGS = [
+    { id: 's1', name: 'Clásico 4 garras', style: 'Solitario', price: 1200000 },
+    { id: 's2', name: 'Garras pétalo', style: 'Solitario', price: 1450000 },
+    { id: 's3', name: 'Halo redondo', style: 'Halo', price: 2100000 },
+    { id: 's4', name: 'Pavé delicado', style: 'Pavé', price: 1900000 },
+    { id: 's5', name: 'Trilogía', style: 'Tres piedras', price: 2600000 },
+    { id: 's6', name: 'Milgrain antiguo', style: 'Vintage', price: 2300000 }
+  ];
+  var SHAPES = [
+    { id: 'redondo', name: 'Redondo', d: 'M44 30 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0Z' },
+    { id: 'princesa', name: 'Princesa', d: 'M46 16 H74 V44 H46Z' },
+    { id: 'ovalado', name: 'Ovalado', d: 'M48 30 a12 18 0 1 0 24 0 a12 18 0 1 0 -24 0Z' },
+    { id: 'esmeralda', name: 'Esmeralda', d: 'M51 12 H69 L75 18 V42 L69 48 H51 L45 42 V18Z' },
+    { id: 'pera', name: 'Pera', d: 'M60 10 C70 22 74 30 74 35 A14 14 0 0 1 46 35 C46 30 50 22 60 10Z' },
+    { id: 'corazon', name: 'Corazón', d: 'M60 47 L45 31 A8.5 8.5 0 0 1 60 19 A8.5 8.5 0 0 1 75 31 Z' }
+  ];
+  var STONES = [
+    { id: 'natural', name: 'Diamante natural', hex: '#E8F1F6', edge: '#9FB4C2', perCt: 9000000 },
+    { id: 'lab', name: 'Diamante de laboratorio', hex: '#E8F1F6', edge: '#9FB4C2', perCt: 2500000 },
+    { id: 'zafiro', name: 'Zafiro', hex: '#2F5FB3', edge: '#1E3F7A', perCt: 3500000 },
+    { id: 'esmeralda', name: 'Esmeralda', hex: '#2E8B57', edge: '#1D5E3A', perCt: 4000000 }
+  ];
+  var CARATS = [0.3, 0.5, 0.75, 1, 1.5];
+  var STYLES = ['Todos', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage'];
+  var SIZES = ['4', '4,5', '5', '5,5', '6', '6,5', '7', '7,5', '8', '8,5', '9'];
+
+  var s = { step: 1, style: 'Todos', metal: 'amarillo', setting: 's1', shape: 'redondo', stone: 'natural', carat: 0.5, size: 'No sé mi talla', engraving: '' };
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; }
+  function money(n) { return '$' + (Math.round(n / 1000) * 1000).toLocaleString('es-CO'); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function btn(cls, on, attrs, inner) { return '<button type="button" class="' + cls + (on ? ' on' : '') + '" ' + attrs + '>' + inner + '</button>'; }
+
+  function render() {
+    var metal = find(METALS, s.metal), setting = find(SETTINGS, s.setting), shape = find(SHAPES, s.shape), stone = find(STONES, s.stone);
+    var settingPrice = setting.price * metal.mult, stonePrice = stone.perCt * Math.pow(s.carat, 1.5);
+    var stoneLine = stone.name + ' ' + shape.name.toLowerCase() + ', ' + s.carat + ' ct';
+    var k = 0.75 + s.carat * 0.25;
+
+    document.getElementById('steps').innerHTML = [
+      [1, 'Montura', setting.name], [2, 'Piedra', stoneLine], [3, 'Revisa tu anillo', s.size]
+    ].map(function (x) {
+      return btn('step', s.step === x[0], 'data-step="' + x[0] + '"',
+        '<span style="font-size:12px;letter-spacing:.16em;opacity:.8">PASO ' + x[0] + '</span><span style="font-size:16px;font-weight:500">' + x[1] + '</span><span style="font-size:13px;opacity:.8">' + esc(x[2]) + '</span>');
+    }).join('');
+
+    var svg = '<circle cx="60" cy="78" r="30" fill="none" stroke="' + metal.hex + '" stroke-width="7"/>';
+    if (setting.style === 'Halo') svg += '<circle cx="60" cy="29" r="21" fill="none" stroke="' + metal.hex + '" stroke-width="2" stroke-dasharray="1.5 2.5"/>';
+    if (setting.style === 'Tres piedras') svg += '<circle cx="38" cy="40" r="6" fill="' + stone.hex + '" stroke="' + stone.edge + '"/><circle cx="82" cy="40" r="6" fill="' + stone.hex + '" stroke="' + stone.edge + '"/>';
+    svg += '<path d="' + shape.d + '" fill="' + stone.hex + '" stroke="' + stone.edge + '" stroke-width="1.5" transform="translate(60 30) scale(' + k + ') translate(-60 -30)"/>';
+    document.getElementById('preview').innerHTML = svg;
+    document.getElementById('s-setting').textContent = setting.name;
+    document.getElementById('s-metal').textContent = metal.name;
+    document.getElementById('s-stone').textContent = stoneLine;
+    document.getElementById('s-total').textContent = money(settingPrice + stonePrice);
+
+    var h = '';
+    if (s.step === 1) {
+      h += '<div class="group"><h2 class="label">ESTILO</h2><div class="row">' + STYLES.map(function (x) { return btn('pill', s.style === x, 'data-k="style" data-v="' + x + '"', x); }).join('') + '</div></div>';
+      h += '<div class="group"><h2 class="label">METAL</h2><div class="row">' + METALS.map(function (m) { return btn('pill', s.metal === m.id, 'data-k="metal" data-v="' + m.id + '"', '<span class="dot" style="background:' + m.hex + '"></span>' + m.name); }).join('') + '</div></div>';
+      h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">' + SETTINGS.filter(function (x) { return s.style === 'Todos' || x.style === s.style; }).map(function (x) {
+        return btn('card', s.setting === x.id, 'data-k="setting" data-v="' + x.id + '"',
+          '<svg viewBox="0 0 120 120" aria-hidden="true" style="width:96px;height:96px"><circle cx="60" cy="78" r="30" fill="none" stroke="' + metal.hex + '" stroke-width="7"/><circle cx="60" cy="30" r="15" fill="#E8F1F6" stroke="#9FB4C2" stroke-width="1.5"/></svg>' +
+          '<span style="font-size:16px;font-weight:500">' + x.name + '</span><span style="font-size:13px;color:#A49C8E">' + x.style + ' · desde ' + money(x.price * metal.mult) + '</span>');
+      }).join('') + '</div>';
+      h += '<div>' + btn('cta', false, 'data-step="2"', 'Continuar: elegir piedra →') + '</div>';
+    } else if (s.step === 2) {
+      h += '<div class="group"><h2 class="label">FORMA</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px">' + SHAPES.map(function (x) {
+        return btn('card', s.shape === x.id, 'data-k="shape" data-v="' + x.id + '"', '<svg viewBox="40 6 40 46" aria-hidden="true" style="width:36px;height:40px"><path d="' + x.d + '" fill="none" stroke="#E3C58C" stroke-width="2"/></svg><span>' + x.name + '</span>');
+      }).join('') + '</div></div>';
+      h += '<div class="group"><h2 class="label">PIEDRA</h2><div class="row">' + STONES.map(function (x) { return btn('pill', s.stone === x.id, 'data-k="stone" data-v="' + x.id + '"', '<span class="dot" style="border:1px solid ' + x.edge + ';background:' + x.hex + '"></span>' + x.name); }).join('') + '</div></div>';
+      h += '<div class="group"><h2 class="label">QUILATES</h2><div class="row">' + CARATS.map(function (c) { return btn('pill', s.carat === c, 'data-k="carat" data-v="' + c + '"', c + ' ct'); }).join('') + '</div></div>';
+      h += '<div class="row" style="gap:12px">' + btn('ghost', false, 'data-step="1"', '← Montura') + btn('cta', false, 'data-step="3"', 'Continuar: revisar →') + '</div>';
+    } else {
+      var msg = encodeURIComponent('Hola LOPA, quiero este anillo: ' + setting.name + ' en ' + metal.name + ', ' + stoneLine + '. Talla: ' + s.size + (s.engraving ? '. Grabado: ' + s.engraving : '') + '. Total estimado: ' + money(settingPrice + stonePrice));
+      h += '<h2 class="serif" style="margin:0;font-weight:500;font-size:40px">Tu anillo</h2>';
+      h += '<div class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">' +
+        '<div style="background:#1A1815;border:1px solid #2A2722;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#A49C8E">Montura · ' + metal.name + '</span><span style="font-size:17px">' + setting.name + '</span><span style="color:#E3C58C">' + money(settingPrice) + '</span></div>' +
+        '<div style="background:#1A1815;border:1px solid #2A2722;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#A49C8E">Piedra</span><span style="font-size:17px">' + esc(stoneLine) + '</span><span style="color:#E3C58C">' + money(stonePrice) + '</span></div></div>';
+      h += '<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#CFC7B8">Talla del anillo<select id="size" class="field" style="max-width:240px"><option>No sé mi talla</option>' + SIZES.map(function (z) { return '<option' + (s.size === z ? ' selected' : '') + '>' + z + '</option>'; }).join('') + '</select></label>';
+      h += '<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#CFC7B8">Grabado (opcional)<input id="engraving" class="field" type="text" maxlength="20" placeholder="Ej.: iniciales o una fecha" value="' + esc(s.engraving) + '"></label>';
+      h += '<div class="row" style="gap:12px;margin-top:8px">' + btn('ghost', false, 'data-step="2"', '← Piedra') +
+        '<a class="cta" id="wa" href="https://wa.me/?text=' + msg + '" target="_blank" rel="noopener">Solicitar por WhatsApp</a>' +
+        '<a class="ghost" href="index.html#contacto">Agendar cita en el taller</a></div>';
+    }
+    document.getElementById('panel').innerHTML = h;
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-step')) { s.step = Number(b.getAttribute('data-step')); render(); window.scrollTo({ top: document.getElementById('steps').offsetTop - 16, behavior: 'smooth' }); return; }
+    var k = b.getAttribute('data-k');
+    if (k) { s[k] = k === 'carat' ? Number(b.getAttribute('data-v')) : b.getAttribute('data-v'); render(); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'size') { s.size = e.target.value; render(); }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'engraving') {
+      s.engraving = e.target.value;
+      var wa = document.getElementById('wa');
+      if (wa) { var pos = e.target.selectionStart; render(); var f = document.getElementById('engraving'); f.focus(); f.setSelectionRange(pos, pos); }
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
