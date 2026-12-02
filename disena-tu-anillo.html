@@ -164,10 +164,10 @@ try {
     { id: 'marquesa', name: 'Marquesa', d: 'M12 1.5 C17 6 18.5 9 18.5 12 C18.5 15 17 18 12 22.5 C7 18 5.5 15 5.5 12 C5.5 9 7 6 12 1.5Z', facets: 'M12 1.5 V22.5 M5.5 12 H18.5 M8 7 L16 17 M16 7 L8 17' }
   ];
   var STONES = [
-    { id: 'natural', name: 'Diamante natural', short: 'Diamante', img: 'diamante', fill: ['#FFFFFF', '#DDE8F0', '#A9BCCB'], perCt: 9000000 },
-    { id: 'lab', name: 'Diamante de laboratorio', short: 'Diamante lab', img: 'diamante', fill: ['#FFFFFF', '#E3ECF2', '#B3C4D1'], perCt: 2500000 },
-    { id: 'esmeralda', name: 'Esmeralda', short: 'Esmeralda', img: 'esmeralda', fill: ['#7BE0A6', '#1E9A57', '#0E5C33'], perCt: 4000000 },
-    { id: 'zafiro', name: 'Zafiro', short: 'Zafiro', img: 'zafiro', fill: ['#8FB3F2', '#2F5FB3', '#173A7A'], perCt: 3500000 }
+    { id: 'natural', name: 'Diamante natural', short: 'Diamante', img: 'diamante', fill: ['#FFFFFF', '#DDE8F0', '#A9BCCB'], lo: 250000, hi: 1550000 },
+    { id: 'lab', name: 'Diamante de laboratorio', short: 'Diamante lab', img: 'diamante', fill: ['#FFFFFF', '#E3ECF2', '#B3C4D1'], lo: 150000, hi: 950000 },
+    { id: 'esmeralda', name: 'Esmeralda', short: 'Esmeralda', img: 'esmeralda', fill: ['#7BE0A6', '#1E9A57', '#0E5C33'], lo: 220000, hi: 1300000 },
+    { id: 'zafiro', name: 'Zafiro', short: 'Zafiro', img: 'zafiro', fill: ['#8FB3F2', '#2F5FB3', '#173A7A'], lo: 200000, hi: 1150000 }
   ];
   var CARATS = [0.3, 0.5, 0.75, 1, 1.25, 1.5, 2];
   var SIZES = ['4', '4,5', '5', '5,5', '6', '6,5', '7', '7,5', '8', '8,5', '9', '9,5', '10'];
@@ -181,7 +181,7 @@ try {
   var uid = 0;
 
   function mountPrice() { return find(STYLES, st.style).price * find(METALS, st.metal).mult; }
-  function stonePrice(stoneId, carat) { return find(STONES, stoneId || st.stone).perCt * Math.pow(carat || st.carat, 1.5); }
+  function stonePrice(stoneId, carat) { var p = find(STONES, stoneId || st.stone), c = carat || st.carat, t = (c - 0.3) / 1.7; return Math.round((p.lo + (p.hi - p.lo) * t) / 10000) * 10000; }
   function photo() { return 'assets/img/estilos/' + st.style + '-' + st.metal + '-' + find(STONES, st.stone).img + '.jpg'; }
 
   /* ---------- icons ---------- */
