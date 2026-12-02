@@ -38,9 +38,10 @@ function outline(shape, n = 64) {
   let cx = 0, cy = 0; pts.forEach(q => { cx += q[0]; cy += q[1]; }); cx /= n; cy /= n;
   let xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
   const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), s = Math.max(w, h);
-  // ensure counter-clockwise
-  let area = 0; for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
-  let out = pts.map(q => [(q[0] - cx) / s, (q[1] - cy) / s]);
+  // flip vertically so the stone sits the same way as its icon (heart lobes up, pear tip up)
+  let out = pts.map(q => [(q[0] - cx) / s, -(q[1] - cy) / s]);
+  // keep a consistent winding
+  let area = 0; for (let i = 0; i < n; i++) { const a = out[i], b = out[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
   if (area < 0) out = out.reverse();
   outlineCache[key] = out;
   return out;
