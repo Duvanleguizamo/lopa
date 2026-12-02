@@ -196,11 +196,12 @@ html{scroll-behavior:smooth}
   var RING_CATS = ['Todos', 'Esmeraldas', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Argollas'];
   var PRODUCTS = [
     { name: 'Anillo esmeralda entrelazado', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
+    { name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares', img: 'assets/img/collar-cadena-fina.jpg' },
+    { name: 'Aretes medio aro pavé', material: 'Oro rosado y piedras blancas', cat: 'Aretes', img: 'assets/img/aretes-medio-aro-pave.jpg' },
     { name: 'Anillo esmeralda cinco piedras', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
     { name: 'Anillo solitario', material: 'Oro 18k', cat: 'Anillos' },
     { name: 'Argollas de matrimonio', material: 'Oro 18k', cat: 'Anillos' },
     { name: 'Collar gota', material: 'Plata 925', cat: 'Collares' },
-    { name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares' },
     { name: 'Aretes de perla', material: 'Plata 925 y perla', cat: 'Aretes' },
     { name: 'Pulsera eslabón', material: 'Plata 925', cat: 'Pulseras' }
   ];
@@ -212,7 +213,7 @@ html{scroll-behavior:smooth}
   ];
   var CATS = ['Todo', 'Anillos', 'Collares', 'Aretes', 'Pulseras'];
   var SOON = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="25" r="10" fill="none" stroke="#C9A15C" stroke-width="1.6"/><path d="M15 12 L18 8 H22 L25 12 L20 17Z" fill="none" stroke="#C9A15C" stroke-width="1.4"/></svg><span>Foto próximamente</span>';
-  var COVERS = { Anillos: 'assets/img/anillo-esmeralda-entrelazado.jpg' };
+  var COVERS = { Anillos: 'assets/img/anillo-esmeralda-entrelazado.jpg', Collares: 'assets/img/collar-cadena-fina.jpg', Aretes: 'assets/img/aretes-medio-aro-pave.jpg' };
   var state = { ring: 'Todos', cat: 'Todo' };
 
   function wa(name) { var t = 'Hola LOPA, me interesa: ' + name + '. ¿Me das precio y disponibilidad?'; return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
