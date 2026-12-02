@@ -44,6 +44,14 @@ html{scroll-behavior:smooth}
 .pill{background:transparent;color:#CFC7B8;border:1px solid #4A453D;padding:10px 18px;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
 .pill.on{background:#E3C58C;color:#12110F;border-color:#E3C58C}
 .btn-line{border:1px solid #4A453D;color:#EDE7DC;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat-card{background:#FFFFFF;border-radius:6px;display:flex;flex-direction:column;align-items:center;padding:16px 16px 22px;gap:14px;transition:transform .25s ease,box-shadow .25s ease}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.cat-pic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cat-pic img{width:100%;height:100%;object-fit:contain}
+.cat-soon{display:flex;flex-direction:column;align-items:center;gap:10px;color:#8F887B;font-size:12px}
+.cat-name{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#1B4535}
+@media (max-width:800px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .soon{border-radius:10px;background:#1A1815;border:1px solid #2A2722;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8F887B;font-size:13px;letter-spacing:.04em}
 .btn-gold{background:#E3C58C;color:#12110F;padding:12px 10px;border-radius:999px;text-align:center;font-size:14px;font-weight:600}
 .btn-gold:hover{color:#12110F;background:#F0D49E}
@@ -95,6 +103,11 @@ html{scroll-behavior:smooth}
 <a href="#anillos" class="up" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.3em; color: #8F887B; animation-delay: 4.2s">DESLIZA<span style="width: 1px; height: 40px; background: linear-gradient(#E3C58C, rgba(227,197,140,0))"></span></a>
 </section>
 
+<section id="colecciones" aria-label="Compra por categoría" style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 24px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.24em; color: #E3C58C; text-align: center">COMPRA POR CATEGORÍA</p>
+<div id="collections" class="cats"></div>
+</section>
+
 <section id="anillos" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -117,13 +130,6 @@ html{scroll-behavior:smooth}
 <a href="#contacto" data-wa="Hola LOPA, quiero ver los objetos de esmeralda que tienen disponibles." style="border: 1px solid #4A453D; color: #EDE7DC; padding: 14px 24px; border-radius: 999px; font-size: 14px">Ver más por WhatsApp</a>
 </div>
 <div id="objects" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px"></div>
-</div>
-</section>
-
-<section id="colecciones" style="border-top: 1px solid #2A2722; border-bottom: 1px solid #2A2722">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 48px">Colecciones</h2>
-<div id="collections" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px"></div>
 </div>
 </section>
 
@@ -233,8 +239,9 @@ html{scroll-behavior:smooth}
         '<p style="margin:0;font-size:14px;line-height:1.6;color:#A49C8E">' + esc(o.desc) + '</p>' + (o.credit ? '<p style="margin:-4px 0 0;font-size:11px;color:#6F695E">' + esc(o.credit) + '</p>' : '') +
         '<a href="' + wa(o.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Consultar</a></article>';
     }).join('');
-    document.getElementById('collections').innerHTML = CATS.slice(1).map(function (n) {
-      return '<a href="#destacados" data-cat="' + n + '" style="display:flex;flex-direction:column;gap:14px;color:#EDE7DC">' + (COVERS[n] ? '<img src="' + COVERS[n] + '" alt="' + n + '" loading="lazy" style="display:block;width:100%;height:300px;object-fit:cover;border-radius:10px;background:#fff">' : '<div class="soon" style="height:300px">' + SOON + '</div>') + '<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:\'Cormorant Garamond\',serif;font-size:26px">' + n + '</span><span style="font-size:13px;color:#E3C58C">Ver →</span></div></a>';
+    document.getElementById('collections').innerHTML = ['Collares', 'Pulseras', 'Anillos', 'Aretes'].map(function (n) {
+      var pic = COVERS[n] ? '<img src="' + COVERS[n] + '" alt="" loading="lazy">' : '<span class="cat-soon">' + SOON + '</span>';
+      return '<a href="#destacados" data-cat="' + n + '" class="cat-card"><span class="cat-pic">' + pic + '</span><span class="cat-name">' + n.toUpperCase() + '</span></a>';
     }).join('');
     document.getElementById('filters').innerHTML = CATS.map(function (c) { return pill(c, c === state.cat); }).join('');
     document.getElementById('products').innerHTML = PRODUCTS.filter(function (p) {
