@@ -155,6 +155,31 @@ export function createRing3D(container) {
   }
   const band = new THREE.Mesh(bandGeometry(), metalMat);
 
+  // ---- engraving on the inner surface of the band (opposite the stone) ----
+  const engCanvas = document.createElement('canvas'); engCanvas.width = 2048; engCanvas.height = 200;
+  const engTex = new THREE.CanvasTexture(engCanvas); engTex.colorSpace = THREE.SRGBColorSpace; engTex.anisotropy = 8;
+  const ARC = 1.55;
+  const engGeo = new THREE.CylinderGeometry(R_IN - 0.03, R_IN - 0.03, WIDTH * 0.72, 64, 1, true, 1.5 * Math.PI - ARC / 2, ARC);
+  engGeo.rotateZ(Math.PI / 2);
+  const engMat = new THREE.MeshStandardMaterial({ map: engTex, transparent: true, side: THREE.DoubleSide, metalness: 0.5, roughness: 0.45, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const engMesh = new THREE.Mesh(engGeo, engMat);
+  let engText = '';
+  function drawEngraving() {
+    const c = engCanvas.getContext('2d');
+    c.clearRect(0, 0, engCanvas.width, engCanvas.height);
+    if (!engText) { engTex.needsUpdate = true; return; }
+    c.save();
+    c.translate(0, engCanvas.height); c.scale(1, -1);   // read correctly from inside the ring
+    c.font = 'italic 600 150px "Cormorant Garamond", Georgia, serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const x = engCanvas.width / 2, y = engCanvas.height / 2 + 8;
+    let fs = 150; while (fs > 60 && c.measureText(engText).width > engCanvas.width * 0.92) { fs -= 6; c.font = 'italic 600 ' + fs + 'px "Cormorant Garamond", Georgia, serif'; }
+    c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillText(engText, x + 2, y + 2);   // light edge of the cut
+    c.fillStyle = 'rgba(30,22,14,0.85)'; c.fillText(engText, x, y);              // the cut itself
+    c.restore();
+    engTex.needsUpdate = true;
+  }
+
   let current = {};
   function clearGroup() {
     while (group.children.length) {
@@ -190,6 +215,7 @@ export function createRing3D(container) {
   function build(o) {
     clearGroup();
     group.add(band);
+    group.add(engMesh);
     metalMat.color.setHex(METAL_COLORS[o.metal] || METAL_COLORS.blanco);
     const look = STONE_LOOK[o.stone] || STONE_LOOK.natural;
     stoneMat.color.setHex(look.color); stoneMat.emissive.setHex(look.emissive); stoneMat.needsUpdate = true;
@@ -308,7 +334,29 @@ export function createRing3D(container) {
   io.observe(container);
   renderer.setAnimationLoop(() => { if (!running) return; controls.update(); renderer.render(scene, camera); });
 
+  const homePos = camera.position.clone();
+  let anim = null;
+  function goHome() {
+    controls.autoRotate = false; clearTimeout(resumeT);
+    const from = camera.position.clone(), t0 = performance.now();
+    cancelAnimationFrame(anim);
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+      camera.position.lerpVectors(from, homePos, e); camera.lookAt(controls.target);
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+
   return {
+    setEngraving(text) {
+      engText = (text || '').slice(0, 20);
+      const draw = () => drawEngraving();
+      if (document.fonts && document.fonts.load) document.fonts.load('italic 600 150px "Cormorant Garamond"').then(draw, draw); else draw();
+      goHome();
+    },
+    showInside() { goHome(); },
+    resume() { resumeT = setTimeout(() => { controls.autoRotate = true; }, 2500); },
     update(o) {
       const k = JSON.stringify(o);
       if (k === JSON.stringify(current)) return;

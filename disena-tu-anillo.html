@@ -118,7 +118,7 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 
 <script src="assets/whatsapp.js?v=5"></script>
 <script type="module">
-import { createRing3D } from './assets/js/ring3d.js?v=8';
+import { createRing3D } from './assets/js/ring3d.js?v=10';
 try {
   const c = document.createElement('canvas');
   if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('no webgl');
@@ -126,6 +126,7 @@ try {
   const api = createRing3D(el);
   document.getElementById('preview').classList.add('is3d');
   window.lopaRingUpdate = (o) => api.update(o);
+  window.lopaRing = api;
   if (window.lopaRingState) api.update(window.lopaRingState);
   document.dispatchEvent(new Event('lopa:3d'));
 } catch (e) { console.warn('3D no disponible, se usa la foto', e); }
@@ -304,10 +305,13 @@ try {
     if (d.shape) { st.shape = d.shape; return render(); }
     if (d.carat) { st.carat = Number(d.carat); return render(); }
   });
+  document.addEventListener('focusin', function (e) { if (e.target.id === 'engraving' && window.lopaRing) window.lopaRing.showInside(); });
+  document.addEventListener('focusout', function (e) { if (e.target.id === 'engraving' && window.lopaRing) window.lopaRing.resume(); });
   document.addEventListener('change', function (e) { if (e.target.id === 'size') { st.size = e.target.value; render(); } });
   document.addEventListener('input', function (e) {
     if (e.target.id === 'engraving') {
       st.engraving = e.target.value;
+      if (window.lopaRing) window.lopaRing.setEngraving(st.engraving);
       var pos = e.target.selectionStart; render(); var f = $('engraving'); f.focus(); f.setSelectionRange(pos, pos);
     }
   });
