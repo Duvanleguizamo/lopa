@@ -284,6 +284,12 @@ header nav{display:none!important}
 (function () {
   function money(n) { return n ? '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : 'Consultar precio'; }
   var RINGS = [
+    { price: 1390000, name: 'Gota Azul', style: 'Halo', metal: 'Plata 925 · piedra azul talla gota con halo', img: 'assets/img/tienda/anillo-gota-azul.jpg' },
+    { price: 1290000, name: 'Halo Clásico', style: 'Halo', metal: 'Plata 925 · piedra blanca con halo y pavé', img: 'assets/img/tienda/anillo-halo-clasico.jpg' },
+    { price: 1590000, name: 'Esmeralda Calado', style: 'Halo', metal: 'Plata 925 · esmeralda con halo abierto', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-calado.jpg' },
+    { price: 1890000, name: 'Esmeralda Oval', style: 'Halo', metal: 'Plata 925 · esmeralda oval con halo', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-oval.jpg' },
+    { price: 1350000, name: 'Sol Verde', style: 'Halo', metal: 'Plata 925 · piedra verde con halo de puntas', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-sol-verde.jpg' },
+    { price: 1190000, name: 'Esmeralda Asimétrico', style: 'Pavé', metal: 'Plata 925 · esmeralda, pavé y banda calada', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-asimetrico.jpg' },
     { price: 1290000, name: 'Esmeralda entrelazado', style: 'Pavé', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
     { price: 1590000, name: 'Esmeralda cinco piedras', style: 'Cinco piedras', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
     { price: 2890000, name: 'Solitario clásico', style: 'Solitario', metal: 'Oro blanco 18k', img: 'assets/img/anillo-solitario-clasico.jpg' },
@@ -291,6 +297,20 @@ header nav{display:none!important}
   ];
   var RING_CATS = ['Todos', 'Esmeraldas', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Argollas'];
   var PRODUCTS = [
+    { price: 1390000, name: 'Anillo Gota Azul', material: 'Plata 925 · piedra azul talla gota con halo', cat: 'Anillos', img: 'assets/img/tienda/anillo-gota-azul.jpg' },
+    { price: 1290000, name: 'Anillo Halo Clásico', material: 'Plata 925 · piedra blanca con halo y pavé', cat: 'Anillos', img: 'assets/img/tienda/anillo-halo-clasico.jpg' },
+    { price: 1590000, name: 'Anillo Esmeralda Calado', material: 'Plata 925 · esmeralda con halo abierto', cat: 'Anillos', img: 'assets/img/tienda/anillo-esmeralda-calado.jpg' },
+    { price: 1890000, name: 'Anillo Esmeralda Oval', material: 'Plata 925 · esmeralda oval con halo', cat: 'Anillos', img: 'assets/img/tienda/anillo-esmeralda-oval.jpg' },
+    { price: 1350000, name: 'Anillo Sol Verde', material: 'Plata 925 · piedra verde con halo de puntas', cat: 'Anillos', img: 'assets/img/tienda/anillo-sol-verde.jpg' },
+    { price: 1190000, name: 'Anillo Esmeralda Asimétrico', material: 'Plata 925 · esmeralda, pavé y banda calada', cat: 'Anillos', img: 'assets/img/tienda/anillo-esmeralda-asimetrico.jpg' },
+    { price: 1050000, name: 'Topos Rojo Vino', material: 'Plata 925 · piedras rojas', cat: 'Aretes', img: 'assets/img/tienda/topos-rojo-vino.jpg' },
+    { price: 1490000, name: 'Topos Verde Menta', material: 'Dorado · piedras verdes', cat: 'Aretes', img: 'assets/img/tienda/topos-verde-menta.jpg' },
+    { price: 1090000, name: 'Topos Rojos Mini', material: 'Plata 925 · piedras rojas, 2,5 o 3,5 mm', cat: 'Aretes', img: 'assets/img/tienda/topos-rojos-dos-tamanos.jpg' },
+    { price: 1250000, name: 'Aretes Corazón Azul', material: 'Plata 925 · piedras azules con halo', cat: 'Aretes', img: 'assets/img/tienda/aretes-corazon-azul.jpg' },
+    { price: 1790000, name: 'Aretes Gota Esmeralda', material: 'Plata 925 · esmeraldas con halo', cat: 'Aretes', img: 'assets/img/tienda/aretes-gota-esmeralda.jpg' },
+    { price: 1150000, name: 'Topos Rojo Clásico', material: 'Plata 925 · piedras rojas', cat: 'Aretes', img: 'assets/img/tienda/topos-rojo-clasico.jpg' },
+    { price: 1290000, name: 'Collar Halo Brillante', material: 'Plata 925 · piedra blanca con halo', cat: 'Collares', img: 'assets/img/tienda/collar-halo-brillante.jpg' },
+    { price: 1390000, name: 'Collar Gota Azul', material: 'Plata 925 · piedra azul talla gota con halo', cat: 'Collares', img: 'assets/img/tienda/collar-gota-azul.jpg' },
     { price: 1290000, name: 'Anillo esmeralda entrelazado', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
     { price: 1190000, name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares', img: 'assets/img/collar-cadena-fina.jpg' },
     { price: 1350000, name: 'Aretes medio aro pavé', material: 'Oro rosado y piedras blancas', cat: 'Aretes', img: 'assets/img/aretes-medio-aro-pave.jpg' },
@@ -306,8 +326,8 @@ header nav{display:none!important}
   ];
   var CATS = ['Todo', 'Anillos', 'Collares', 'Aretes', 'Pulseras'];
   var SOON = '<img src="assets/img/simbolo-oro-s.svg" alt=""><span>Foto próximamente</span>';
-  var CAT_PICS = { Aretes: 'assets/img/aretes-medio-aro-pave-blanco.jpg' };
-  var COVERS = { Anillos: 'assets/img/anillo-esmeralda-entrelazado.jpg', Collares: 'assets/img/collar-cadena-fina.jpg', Pulseras: 'assets/img/pulsera-brazalete-abierto.jpg', Aretes: 'assets/img/aretes-medio-aro-pave.jpg' };
+  var CAT_PICS = {};
+  var COVERS = { Anillos: 'assets/img/tienda/anillo-esmeralda-oval.jpg', Collares: 'assets/img/tienda/collar-gota-azul.jpg', Pulseras: 'assets/img/pulsera-brazalete-abierto.jpg', Aretes: 'assets/img/tienda/aretes-gota-esmeralda.jpg' };
   var state = { ring: 'Todos', cat: 'Todo' };
 
   function wa(name, price) { var t = 'Hola LOPA, me interesa: ' + name + (price ? ' (' + money(price) + ')' : '') + '. ' + (price ? '¿Está disponible?' : '¿Me das precio y disponibilidad?'); return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
@@ -337,7 +357,7 @@ header nav{display:none!important}
         '<a href="' + wa(o.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Consultar</a></article>';
     }).join('');
     document.getElementById('collections').innerHTML = ['Collares', 'Pulseras', 'Anillos', 'Aretes'].map(function (n) {
-      var src = CAT_PICS[n] || COVERS[n]; var pic = src ? '<img src="' + src + '" alt="" loading="lazy"' + (n === 'Collares' || n === 'Pulseras' ? ' class="full"' : '') + '>' : '<span class="cat-soon">' + SOON + '</span>';
+      var src = CAT_PICS[n] || COVERS[n]; var pic = src ? '<img src="' + src + '" alt="" loading="lazy"' + (n === 'Pulseras' ? ' class="full"' : '') + '>' : '<span class="cat-soon">' + SOON + '</span>';
       return '<a href="#destacados" data-cat="' + n + '" class="cat-card"><span class="cat-pic">' + pic + '</span><span class="cat-name">' + n + '</span><span class="cat-go">VER COLECCIÓN →</span></a>';
     }).join('');
     document.getElementById('filters').innerHTML = CATS.map(function (c) { return pill(c, c === state.cat); }).join('');
