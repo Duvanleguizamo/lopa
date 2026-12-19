@@ -12,10 +12,10 @@ var LOPA_WHATSAPP_MSG = 'Hola LOPA, quiero información sobre sus joyas.';
   var css = document.createElement('style');
   css.textContent =
     '.lopa-wa{position:fixed;right:22px;bottom:22px;z-index:1000;display:flex;align-items:center;gap:10px;text-decoration:none}' +
-    '.lopa-wa__btn{position:relative;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s ease}' +
+    '.lopa-wa__btn{position:relative;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(16,30,24,.35);transition:transform .2s ease}' +
     '.lopa-wa__btn::after{content:"";position:absolute;inset:0;border-radius:50%;animation:lopaWaPulse 2.4s ease-out infinite}' +
     '.lopa-wa:hover .lopa-wa__btn{transform:scale(1.07)}' +
-    '.lopa-wa__label{background:#1A1815;color:#EDE7DC;border:1px solid #4A453D;padding:9px 14px;border-radius:999px;font:500 14px Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;transform:translateX(8px);transition:all .25s ease;pointer-events:none}' +
+    '.lopa-wa__label{background:#101E18;color:#F2EBDF;border:1px solid rgba(238,203,154,.45);padding:9px 14px;border-radius:999px;font:400 14px Jost,system-ui,sans-serif;white-space:nowrap;opacity:0;transform:translateX(8px);transition:all .25s ease;pointer-events:none}' +
     '.lopa-wa:hover .lopa-wa__label,.lopa-wa:focus-visible .lopa-wa__label{opacity:1;transform:none}' +
     '@keyframes lopaWaPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}' +
     '@media (max-width:600px){.lopa-wa{right:16px;bottom:16px}.lopa-wa__btn{width:56px;height:56px}.lopa-wa__label{display:none}}' +

@@ -3,37 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diseña tu anillo – LOPA Jewelry &amp; Objects</title>
+<title>Diseña tu anillo – LOPA Fine Jewelry</title>
 <meta name="description" content="Diseña tu anillo LOPA: elige la montura, la piedra y completa tu anillo, con el precio al instante.">
-<meta name="theme-color" content="#12110F">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#101E18">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#FFFFFF;color:#1D2B33;font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:#F2EBDF;color:#101E18;font-family:Jost,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select{font-family:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
-.top{background:#12110F;color:#EDE7DC}
+.top{background:#101E18;color:#F2EBDF}
 .top-in{max-width:1400px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:.14em}
-.back{font-size:14px;color:#CFC7B8}
-.back:hover{color:#E3C58C}
+.logo{display:flex;align-items:center;gap:12px;color:#EECB9A}.logo img{width:34px;height:34px}.logo i{width:1px;height:30px;background:#EECB9A;opacity:.5}.logo b{display:flex;flex-direction:column;align-items:center;font-weight:400}.logo b span:first-child{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;line-height:1;letter-spacing:.3em;padding-left:.3em}.logo b span:last-child{margin-top:4px;font-size:7.5px;letter-spacing:.45em;padding-left:.45em}
+.back{font-size:14px;color:rgba(242,235,223,.72)}
+.back:hover{color:#EECB9A}
 .wrap{max-width:1400px;margin:0 auto;padding:0 28px}
 h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4vw,46px);margin:32px 0 20px}
 
 /* stepper */
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#F6F7F9;border:1px solid #E6E8EC;border-radius:10px;padding:14px 14px 0}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#EDE4D4;border:1px solid #DDD2BF;border-radius:10px;padding:14px 14px 0}
 .step{display:flex;align-items:center;gap:14px;padding:0 0 14px;text-align:left;border-bottom:2px solid transparent;margin-right:18px;min-width:0}
-.step.on{border-bottom-color:#1D2B33}
-.step .num{flex:none;width:56px;height:56px;border-radius:8px;background:#E7E9ED;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#3A4750}
-.step.on .num{background:#1D2B33;color:#FFFFFF}
-.step.done .num{background:#1B5139;color:#FFFFFF}
+.step.on{border-bottom-color:#101E18}
+.step .num{flex:none;width:56px;height:56px;border-radius:8px;background:#E8DECD;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500;color:#2D3F32}
+.step.on .num{background:#101E18;color:#FFFDF9}
+.step.done .num{background:#101E18;color:#FFFDF9}
 .step .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.step .small{font-size:13.5px;color:#3A4750}
-.step .big{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:600;white-space:nowrap}
-.step .sel{font-size:12.5px;color:#1B5139;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step .small{font-size:13.5px;color:#2D3F32}
+.step .big{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:500;white-space:nowrap}
+.step .sel{font-size:12.5px;color:#101E18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* designer layout */
 .designer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;padding:28px 0 90px;align-items:start}
@@ -44,39 +44,39 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 .preview.is3d #pimg{display:none}
 .ring3d{position:absolute;inset:0;cursor:grab}
 .ring3d:active{cursor:grabbing}
-.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.85);color:#3A4750;font-size:12px;padding:4px 12px;border-radius:999px;display:none}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.85);color:#2D3F32;font-size:12px;padding:4px 12px;border-radius:999px;display:none}
 .preview.is3d .hint{display:block}
 .preview.is3d .ref{bottom:46px}
-.ref{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#2B3740;font-size:12px;padding:5px 11px;border-radius:999px}
-.tagline{position:absolute;right:12px;top:12px;background:rgba(18,17,15,.75);color:#F3DDB0;font-size:12px;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+.ref{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#1F2E26;font-size:12px;padding:5px 11px;border-radius:999px}
+.tagline{position:absolute;right:12px;top:12px;background:rgba(16,30,24,.82);color:#EECB9A;font-size:12px;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
 .panel h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;margin:0 0 4px}
-.panel .sub{margin:0 0 22px;color:#5B6770;font-size:14.5px}
+.panel .sub{margin:0 0 22px;color:#5E6B62;font-size:14.5px}
 .group{margin-bottom:24px}
-.group h3{margin:0 0 12px;font-size:15px;font-weight:600;color:#1D2B33;display:flex;justify-content:space-between;gap:10px}
-.group h3 span{font-weight:400;color:#5B6770}
+.group h3{margin:0 0 12px;font-size:15px;font-weight:500;color:#101E18;display:flex;justify-content:space-between;gap:10px}
+.group h3 span{font-weight:400;color:#5E6B62}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
-.tile{min-height:78px;border:1px solid #E1E4E8;border-radius:8px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 6px;font-size:12.5px;color:#2B3740;transition:border-color .15s,box-shadow .15s;text-align:center}
-.tile:hover{border-color:#9AA3AB}
-.tile.on{border:1.5px solid #1D2B33;box-shadow:0 2px 8px rgba(29,43,51,.12)}
+.tile{min-height:78px;border:1px solid #DDD2BF;border-radius:8px;background:#FFFDF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 6px;font-size:12.5px;color:#1F2E26;transition:border-color .15s,box-shadow .15s;text-align:center}
+.tile:hover{border-color:#AF916B}
+.tile.on{border:1.5px solid #101E18;box-shadow:0 2px 8px rgba(16,30,24,.12)}
 .tile svg{display:block}
-.metal-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#3A2F1F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.metal-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:#3A2F1F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{height:40px;min-width:62px;padding:0 14px;border:1px solid #D4D8DD;border-radius:999px;font-size:14px;background:#FFFFFF}
-.pill.on{background:#1D2B33;color:#FFFFFF;border-color:#1D2B33}
-.pricebox{border-top:1px solid #E6E8EC;margin-top:6px;padding-top:18px}
-.prow{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#3A4750;margin-bottom:6px}
+.pill{height:40px;min-width:62px;padding:0 14px;border:1px solid #D3C7B2;border-radius:999px;font-size:14px;background:#FFFDF9}
+.pill.on{background:#101E18;color:#FFFDF9;border-color:#101E18}
+.pricebox{border-top:1px solid #DDD2BF;margin-top:6px;padding-top:18px}
+.prow{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:#2D3F32;margin-bottom:6px}
 .ptotal{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 2px}
-.ptotal b{font-size:28px;color:#1B5139}
-.note{font-size:12.5px;color:#5B6770;margin:0 0 18px}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:8px;background:#1B5139;color:#FFFFFF;font-weight:600;font-size:16px}
-.cta:hover{background:#163F2D}
-.ghost{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:8px;border:1px solid #1D2B33;font-size:15px;margin-top:10px}
-.lines{border-top:1px solid #E6E8EC;margin:6px 0 16px}
-.line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #E6E8EC;font-size:15px}
-.line small{display:block;color:#5B6770;font-size:13px;margin-top:2px}
-.line button{font-size:13px;color:#1B5139;text-decoration:underline}
+.ptotal b{font-size:28px;color:#101E18}
+.note{font-size:12.5px;color:#5E6B62;margin:0 0 18px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:8px;background:#101E18;color:#FFFDF9;font-weight:500;font-size:16px}
+.cta:hover{background:#2D3F32}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:8px;border:1px solid #101E18;font-size:15px;margin-top:10px}
+.lines{border-top:1px solid #DDD2BF;margin:6px 0 16px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #DDD2BF;font-size:15px}
+.line small{display:block;color:#5E6B62;font-size:13px;margin-top:2px}
+.line button{font-size:13px;color:#101E18;text-decoration:underline}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;margin-bottom:14px}
-.field select,.field input{height:44px;border:1px solid #D4D8DD;border-radius:6px;padding:0 12px;font-size:15px;background:#FFFFFF}
+.field select,.field input{height:44px;border:1px solid #D3C7B2;border-radius:6px;padding:0 12px;font-size:15px;background:#FFFDF9}
 
 @media (max-width:900px){
   .designer{grid-template-columns:1fr;gap:18px;padding-top:14px;padding-bottom:110px}
@@ -84,18 +84,18 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
   .pricebox .cta{display:none}
   .sumbar{display:flex!important}
 }
-.addeng{width:100%;height:50px;border:1px dashed #B9C0C7;border-radius:8px;font-size:14.5px;font-weight:500;color:#1D2B33;background:#FAFBFC}
-.addeng span{font-weight:400;color:#5B6770}
-.addeng:hover{border-color:#1D2B33}
-.eng{width:100%;height:48px;border:1px solid #D4D8DD;border-radius:8px;padding:0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px}
-.eng:focus{outline:none;border-color:#1D2B33;box-shadow:0 0 0 3px rgba(29,43,51,.08)}
-.sumbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFFFF;border-top:1px solid #E6E8EC;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
-.sumbar small{display:block;font-size:12px;color:#5B6770}
-.sumbar b{font-size:20px;color:#1B5139}
+.addeng{width:100%;height:50px;border:1px dashed #B9AC95;border-radius:8px;font-size:14.5px;font-weight:500;color:#101E18;background:#F7F1E7}
+.addeng span{font-weight:400;color:#5E6B62}
+.addeng:hover{border-color:#101E18}
+.eng{width:100%;height:48px;border:1px solid #D3C7B2;border-radius:8px;padding:0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px}
+.eng:focus{outline:none;border-color:#101E18;box-shadow:0 0 0 3px rgba(16,30,24,.08)}
+.sumbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFDF9;border-top:1px solid #DDD2BF;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.sumbar small{display:block;font-size:12px;color:#5E6B62}
+.sumbar b{font-size:20px;color:#101E18}
 .sumbar .cta{width:auto;padding:0 22px;height:48px}
 @media (max-width:900px){.lopa-wa{bottom:84px!important}}
 @media (max-width:640px){
-  .wrap{padding:0 16px}.top-in{padding:14px 16px}.logo{font-size:24px}
+  .wrap{padding:0 16px}.top-in{padding:14px 16px}.logo img{width:28px;height:28px}
   h1.title{margin:22px 0 14px}
   .steps{padding:10px 6px 0;border-radius:12px}
   .step{flex-direction:column;align-items:center;gap:6px;margin:0;padding:0 2px 10px;text-align:center}
@@ -111,7 +111,7 @@ h1.title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><a href="index.html" class="logo">LOPA</a><a href="index.html" class="back">← Volver a la tienda</a></div></header>
+<header class="top"><div class="top-in"><a href="index.html" class="logo" aria-label="LOPA Fine Jewelry"><img src="assets/img/simbolo-oro-s.svg" alt=""><i></i><b><span>LOPA</span><span>FINE JEWELRY</span></b></a><a href="index.html" class="back">← Volver a la tienda</a></div></header>
 <main class="wrap">
 <h1 class="title">Diseña tu anillo</h1>
 <nav class="steps" id="steps" aria-label="Pasos"></nav>
