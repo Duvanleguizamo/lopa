@@ -7,7 +7,7 @@
 <meta name="description" content="LOPA Fine Jewelry: joyería colombiana en oro de 18 kilates, plata 925 y esmeraldas naturales. Anillos de compromiso, argollas y piezas hechas a mano. Diseña tu anillo en línea.">
 <meta property="og:title" content="LOPA Fine Jewelry · Colombia">
 <meta property="og:description" content="Una pieza de museo para llevar puesta. Esmeraldas naturales, oro 18K y plata 925.">
-<meta property="og:image" content="assets/img/estuche-cerrado.png?v=7">
+<meta property="og:image" content="https://lopajewelry.com/assets/img/estuche-esmeralda.png">
 <meta name="theme-color" content="#F2EBDF">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,16 @@ h1,h2,h3{font-weight:500}
 .wm-co{display:flex;align-items:center;gap:16px;margin-top:12px;font:400 11px var(--js);letter-spacing:.5em;color:var(--o)}
 .wm-co span{width:64px;height:1px;background:var(--o);opacity:.7}
 @media (max-width:500px){.stage{transform:scale(.72);margin:-70px -62px -70px}.halo{width:420px;height:420px;margin:-210px 0 0 -210px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.lp-closed,.burst{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.mark path,.mark circle[pathLength]{stroke-dashoffset:0}}
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 67px);min-height:calc(100svh - 67px);box-sizing:border-box;padding:56px 24px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 38%,#1B2C23 0%,#101E18 60%)}
+.mark{width:clamp(150px,19vw,210px);height:auto;overflow:visible}
+.mark path,.mark circle[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.5,0,.2,1) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mark .dot{transform-box:fill-box;transform-origin:center;animation:pop .6s ease .9s both}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.scroll{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;font-weight:400;letter-spacing:.34em;color:rgba(238,203,154,.75)}
+.scroll span{width:1px;height:40px;background:linear-gradient(#EECB9A,rgba(238,203,154,0))}
+@media (max-width:700px){.hero{min-height:calc(100svh - 57px);padding-top:40px}.mark{width:140px}}
 html{scroll-behavior:smooth}
 *{-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
@@ -169,35 +178,18 @@ header nav{display:none!important}
 </header>
 
 <main>
-<section id="inicio" class="on-g" style="position: relative; overflow: hidden; padding: 24px 24px 84px; display: flex; flex-direction: column; align-items: center; text-align: center; background: radial-gradient(circle at 50% 34%, #2D3F32 0%, #101E18 62%)">
-<div class="halo" aria-hidden="true"><img src="assets/img/simbolo-oro.svg" alt=""></div>
-<div class="stage">
-<div class="glow" style="position: absolute; left: 32px; top: 110px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(238,203,154,0.16), rgba(238,203,154,0) 65%)"></div>
-<div class="appear" style="position: absolute; left: 70px; top: 455px; width: 340px; height: 50px; border-radius: 50%; background: rgba(0,0,0,0.7); filter: blur(16px)"></div>
-<img class="ob" src="assets/img/estuche-base.png?v=6" alt="" style="position: absolute; left: 0; top: 262px; width: 444px; height: 238px">
-<img class="lid" src="assets/img/estuche-tapa.png?v=6" alt="Estuche LOPA abierto con anillos" style="position: absolute; left: 0; top: 0; width: 444px; height: 306px">
-<div class="burst" style="opacity: 0; position: absolute; left: 92px; top: 200px; width: 300px; height: 220px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,246,220,0.7), rgba(255,246,220,0) 65%)"></div>
-<div class="lp-closed" style="opacity: 0; position: absolute; left: 0; top: 150px; width: 444px; height: 350px">
-<img src="assets/img/estuche-cerrado.png?v=7" alt="Estuche LOPA cerrado" style="position: absolute; inset: 0; width: 444px; height: 350px">
-</div>
-<svg viewBox="0 0 444 500" aria-hidden="true" style="position: absolute; inset: 0; width: 444px; height: 500px; pointer-events: none">
-<path class="tw" d="M300 300 L302.5 308 L311 310.5 L302.5 313 L300 321 L297.5 313 L289 310.5 L297.5 308Z" fill="#FFFFFF" style="animation-delay: 3.3s"></path>
-<path class="tw" d="M200 286 L202 292 L208 294 L202 296 L200 302 L198 296 L192 294 L198 292Z" fill="#EECB9A" style="animation-delay: 4.1s"></path>
-<path class="tw" d="M340 322 L342 328 L348 330 L342 332 L340 338 L338 332 L332 330 L338 328Z" fill="#FFFFFF" style="animation-delay: 4.9s"></path>
-</svg>
-<a href="disena-tu-anillo.html" class="hot" aria-label="Arma tu anillo" style="position: absolute; left: 256px; top: 256px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><span class="pulse" style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #EECB9A; background: rgba(238,203,154,0.35)"></span></a>
-<a href="disena-tu-anillo.html" class="hot" style="position: absolute; left: 308px; top: 262px; padding: 8px 14px; border-radius: 999px; background: rgba(16,30,24,0.88); border: 1px solid rgba(238,203,154,.6); font-size: 13px; font-weight: 400; color: #F2EBDF; white-space: nowrap">Arma tu anillo →</a>
-</div>
-<h1 class="wm up" style="animation-delay: 3.1s">LOPA</h1>
-<p class="wm-sub up" style="animation-delay: 3.3s">FINE JEWELRY</p>
-<div class="wm-co up" style="animation-delay: 3.4s"><span></span>COLOMBIA<span></span></div>
-<p class="up" style="margin: 30px 0 0; max-width: 560px; font-family: var(--cs); font-size: 28px; line-height: 1.3; color: #F2EBDF; animation-delay: 3.6s">Una pieza de museo para llevar puesta.</p>
-<p class="up" style="margin: 10px 0 0; font-size: 14px; letter-spacing: .06em; color: rgba(242,235,223,.68); animation-delay: 3.7s">Esmeraldas naturales · Oro 18K · Plata 925</p>
-<div class="up" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; animation-delay: 3.8s">
+<section id="inicio" class="on-g hero">
+<svg class="mark" viewBox="-50 -50 100 100" role="img" aria-label="Símbolo LOPA"><g fill="none" stroke="#EECB9A" stroke-width="1.1" stroke-linejoin="miter"><path pathLength="1" transform="rotate(0)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:0.55s"/><path pathLength="1" transform="rotate(45)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:0.68s"/><path pathLength="1" transform="rotate(90)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:0.81s"/><path pathLength="1" transform="rotate(135)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:0.94s"/><path pathLength="1" transform="rotate(180)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:1.07s"/><path pathLength="1" transform="rotate(225)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:1.20s"/><path pathLength="1" transform="rotate(270)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:1.33s"/><path pathLength="1" transform="rotate(315)" d="M-3.6,-16 L-6.4,-31.5 L0,-45 L6.4,-31.5 L3.6,-16 M0,-42 L0,-16 M-6.04,-29.5 L6.04,-29.5" style="animation-delay:1.46s"/><circle pathLength="1" r="4.9" style="animation-delay:.2s"/></g><circle class="dot" r="1.7" fill="#EECB9A"/></svg>
+<h1 class="wm up" style="animation-delay: 1.9s">LOPA</h1>
+<p class="wm-sub up" style="animation-delay: 2.1s">FINE JEWELRY</p>
+<div class="wm-co up" style="animation-delay: 2.2s"><span></span>COLOMBIA<span></span></div>
+<p class="up" style="margin: 34px 0 0; max-width: 560px; font-family: var(--cs); font-size: 28px; line-height: 1.3; color: #F2EBDF; animation-delay: 2.5s">Una pieza de museo para llevar puesta.</p>
+<p class="up" style="margin: 10px 0 0; font-size: 14px; letter-spacing: .06em; color: rgba(242,235,223,.68); animation-delay: 2.6s">Esmeraldas naturales · Oro 18K · Plata 925</p>
+<div class="up" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 32px; animation-delay: 2.8s">
 <a href="#anillos" class="btn btn-o">Ver los anillos</a>
 <a href="disena-tu-anillo.html" class="btn btn-oc">Diseña tu anillo</a>
 </div>
-<a href="#colecciones" class="up" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 10px; font-weight: 400; letter-spacing: 0.34em; color: rgba(238,203,154,.75); animation-delay: 4.2s">DESLIZA<span style="width: 1px; height: 40px; background: linear-gradient(#EECB9A, rgba(238,203,154,0))"></span></a>
+<a href="#colecciones" class="up scroll" style="animation-delay: 3.2s">DESLIZA<span></span></a>
 </section>
 
 <section id="colecciones" aria-label="Colecciones" class="wrap" style="padding-top: 72px; padding-bottom: 24px">
@@ -255,7 +247,7 @@ header nav{display:none!important}
 
 <section id="taller" class="on-g">
 <div class="wrap" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
-<div style="flex: 1 1 400px; aspect-ratio: 1 / 1; max-height: 460px; border-radius: 6px; background: var(--m); display: flex; align-items: center; justify-content: center"><img src="assets/img/simbolo-oro.svg" alt="Símbolo LOPA" style="width: 52%; height: auto"></div>
+<div style="flex: 1 1 400px; height: clamp(380px, 46vw, 540px); border-radius: 6px; background: radial-gradient(circle at 50% 42%, #3A5040, #2D3F32 70%); display: flex; align-items: center; justify-content: center"><img src="assets/img/estuche-esmeralda.webp?v=1" alt="Estuche LOPA de terciopelo verde con anillo solitario de esmeralda en oro 18K" loading="lazy" style="height: 84%; width: auto; max-width: 90%; object-fit: contain"></div>
 <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 22px">
 <p class="eyebrow">Nuestro taller</p>
 <h2 class="h2">Nacida de la tierra. Hecha para quedarse.</h2>
