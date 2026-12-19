@@ -1,6 +1,6 @@
 /* Botón flotante de WhatsApp de LOPA.
    Pon aquí el número con indicativo de país, sin + ni espacios. Ej.: 573001234567 */
-var LOPA_WHATSAPP = '';
+var LOPA_WHATSAPP = '573155580333';
 var LOPA_WHATSAPP_MSG = 'Hola LOPA, quiero información sobre sus joyas.';
 
 (function () {
