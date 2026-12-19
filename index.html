@@ -272,7 +272,7 @@ header nav{display:none!important}
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px">
 <p class="eyebrow">Anillos de compromiso</p>
 <h2 class="h2" style="font-size: 44px">Diseña tu anillo en 3 pasos</h2>
-<p class="lead">Elige la montura y el metal, la piedra, la forma y los quilates. El precio se ve al instante.</p>
+<p class="lead">Elige la montura y el metal, la piedra, la forma y los quilates. Lo ves en 3D mientras lo armas.</p>
 </div>
 <a href="disena-tu-anillo.html" class="btn btn-g">Empezar a diseñar →</a>
 </div>
@@ -354,7 +354,7 @@ header nav{display:none!important}
   var COVERS = { Anillos: 'assets/img/tienda/anillo-esmeralda-oval.jpg', Collares: 'assets/img/tienda/collar-gota-azul.jpg', Aretes: 'assets/img/tienda/aretes-gota-esmeralda.jpg' };
   var state = { ring: 'Todos', cat: 'Todo' };
 
-  function wa(name, price) { var t = 'Hola LOPA, me interesa: ' + name + (price ? ' (' + money(price) + ')' : '') + '. ' + (price ? '¿Está disponible?' : '¿Me das precio y disponibilidad?'); return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
+  function wa(name, price) { var t = 'Hola LOPA, me interesa: ' + name + '. ¿Me das precio y disponibilidad?'; return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pill(label, on) {
     return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-v="' + esc(label) + '">' + esc(label) + '</button>';
@@ -370,7 +370,7 @@ header nav{display:none!important}
       return state.ring === 'Todos' || r.style === state.ring || r.cat === state.ring;
     }).map(function (r) {
       return '<article class="card" style="display:flex;flex-direction:column;gap:10px">' + photo(r, '1 / 1', 'Foto del anillo') +
-        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3>' + esc(r.name) + '</h3><span class="price">' + money(r.price) + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3>' + esc(r.name) + '</h3></div>' +
         '<p class="meta">' + esc(r.style) + ' · ' + esc(r.metal) + '</p>' +
         '<div style="display:flex;gap:8px;margin-top:4px"><a href="disena-tu-anillo.html" class="btn-line" style="flex:1">Personalizar</a><a href="' + wa(r.name, r.price) + '" target="_blank" rel="noopener" class="btn-gold" style="flex:1">Lo quiero</a></div></article>';
     }).join('');
@@ -389,7 +389,7 @@ header nav{display:none!important}
       return state.cat === 'Todo' || p.cat === state.cat;
     }).map(function (p) {
       return '<article class="card" style="display:flex;flex-direction:column;gap:12px">' + photo(p, '4 / 5', 'Foto del producto') +
-        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3>' + esc(p.name) + '</h3><span class="price">' + money(p.price) + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><h3>' + esc(p.name) + '</h3></div>' +
         '<p class="meta">' + esc(p.material) + '</p><a href="' + wa(p.name, p.price) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Lo quiero</a></article>';
     }).join('');
   }
