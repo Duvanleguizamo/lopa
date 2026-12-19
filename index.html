@@ -175,6 +175,20 @@ header nav{display:none!important}
 .h2{font-size:38px}section{scroll-margin-top:70px}
 .wrap{padding-left:22px;padding-right:22px}}
 @media (max-width:380px){.cta-top{display:none}.menu-btn{margin-left:auto}}
+@media (max-width:700px){
+#rings,#products,#objects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}
+.card{gap:8px!important}
+.card>div:first-of-type{flex-direction:column;align-items:flex-start!important;gap:2px!important}
+.card h3{font-size:14.5px;line-height:1.3}
+.card .price{font-size:14px;font-weight:500}
+.card .meta{font-size:12px;line-height:1.45}
+.card .tag{display:none}
+.card>div:last-child{flex-direction:column;gap:6px!important}
+.card .btn-line,.card .btn-gold{padding:10px 6px;font-size:13px}
+#ring-filters,#filters{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
+#ring-filters::-webkit-scrollbar,#filters::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:40px;padding:8px 16px}
+}
 @media (min-width:701px){#mnav{display:none}}
 @media (max-width:1060px) and (min-width:701px){header nav{gap:16px;font-size:13px}.cta-top{display:none}}
 </style>
