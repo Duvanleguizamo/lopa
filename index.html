@@ -87,7 +87,7 @@ html{scroll-behavior:smooth}
 .on-g .card .meta{color:rgba(242,235,223,.62)}
 .card img{display:block;width:100%;object-fit:cover;border-radius:4px;background:#fff}
 .tag{font:400 10px var(--js);letter-spacing:.2em;color:var(--o);white-space:nowrap;border:1px solid rgba(238,203,154,.45);border-radius:999px;padding:4px 10px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:1040px;margin:0 auto}
 .cat-card{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--g)}
 .cat-pic{position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--a);display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .cat-pic::after{content:"";position:absolute;inset:8px;border-radius:999px 999px 3px 3px;border:1px solid rgba(175,145,107,.55);pointer-events:none}
@@ -99,7 +99,7 @@ html{scroll-behavior:smooth}
 .cat-name{font-family:var(--cs);font-size:26px;font-weight:500;letter-spacing:.06em;color:var(--g)}
 .cat-go{margin-top:-8px;font:400 10px var(--js);letter-spacing:.3em;color:var(--m);transition:letter-spacing .3s}
 .cat-card:hover .cat-go{letter-spacing:.36em}
-@media (max-width:800px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cat-name{font-size:22px}}
+@media (max-width:800px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cat-go{font-size:8.5px;letter-spacing:.14em;white-space:nowrap}.cat-card:hover .cat-go{letter-spacing:.14em}.cat-name{font-size:22px}}
 .soon{border-radius:4px;background:var(--m);border:1px solid rgba(238,203,154,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(242,235,223,.6);font-size:13px;letter-spacing:.04em}
 .soon img{width:46px;height:46px;opacity:.75}
 header{position:sticky;top:0;z-index:100;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px max(32px,calc((100% - 1240px)/2 + 32px));background:rgba(242,235,223,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
@@ -160,7 +160,7 @@ header nav{display:none!important}
 </style>
 </head>
 <body>
-<div id="mnav" role="dialog" aria-modal="true" aria-label="Menú"><div class="mn-top"><button type="button" class="mn-x" aria-label="Cerrar menú" onclick="lopaMenu(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="#contacto" class="mn-cita">Agendar cita<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div><nav class="mn-body"><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Anillos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#anillos" data-ring="Todos">Todos los anillos</a><a href="#anillos" data-ring="Esmeraldas">Esmeraldas</a><a href="#anillos" data-ring="Solitario">Solitario</a><a href="#anillos" data-ring="Pavé">Pavé</a><a href="#anillos" data-ring="Argollas">Argollas de matrimonio</a></div></div></div><a href="disena-tu-anillo.html" class="mn-item mn-gold">Diseña tu anillo</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Joyería<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#destacados" data-pcat="Collares">Collares</a><a href="#destacados" data-pcat="Pulseras">Pulseras</a><a href="#destacados" data-pcat="Anillos">Anillos</a><a href="#destacados" data-pcat="Aretes">Aretes</a><a href="#destacados" data-pcat="Todo">Ver todos los coleccionables</a></div></div></div><a href="#objetos" class="mn-item">Objetos de esmeralda</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Sobre nosotros<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#taller">Nuestro taller</a><a href="#contacto">Contacto</a></div></div></div></nav><div class="mn-foot"><a href="#contacto" data-wa="" class="mn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a><a class="mn-ig" href="https://www.instagram.com/lopa.finejewelry/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@lopa.finejewelry</a><small>LOPA · FINE JEWELRY · COLOMBIA</small></div></div>
+<div id="mnav" role="dialog" aria-modal="true" aria-label="Menú"><div class="mn-top"><button type="button" class="mn-x" aria-label="Cerrar menú" onclick="lopaMenu(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="#contacto" class="mn-cita">Agendar cita<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div><nav class="mn-body"><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Anillos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#anillos" data-ring="Todos">Todos los anillos</a><a href="#anillos" data-ring="Esmeraldas">Esmeraldas</a><a href="#anillos" data-ring="Solitario">Solitario</a><a href="#anillos" data-ring="Halo">Halo</a></div></div></div><a href="disena-tu-anillo.html" class="mn-item mn-gold">Diseña tu anillo</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Joyería<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#destacados" data-pcat="Collares">Collares</a><a href="#destacados" data-pcat="Anillos">Anillos</a><a href="#destacados" data-pcat="Aretes">Aretes</a><a href="#destacados" data-pcat="Todo">Ver todos los coleccionables</a></div></div></div><a href="#objetos" class="mn-item">Objetos de esmeralda</a><div class="mn-grp"><button type="button" class="mn-item" aria-expanded="false">Sobre nosotros<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button><div class="mn-sub"><div><a href="#taller">Nuestro taller</a><a href="#contacto">Contacto</a></div></div></div></nav><div class="mn-foot"><a href="#contacto" data-wa="" class="mn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a><a class="mn-ig" href="https://www.instagram.com/lopa.finejewelry/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@lopa.finejewelry</a><small>LOPA · FINE JEWELRY · COLOMBIA</small></div></div>
 
 <header>
 <a href="#inicio" class="brand" aria-label="LOPA Fine Jewelry, inicio"><img src="assets/img/simbolo-verde-s.svg" alt=""><i></i><b><span>LOPA</span><span>FINE JEWELRY</span></b></a>
@@ -289,11 +289,7 @@ header nav{display:none!important}
     { price: 1590000, name: 'Esmeralda Calado', style: 'Halo', metal: 'Plata 925 · esmeralda con halo abierto', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-calado.jpg' },
     { price: 1890000, name: 'Esmeralda Oval', style: 'Halo', metal: 'Plata 925 · esmeralda oval con halo', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-oval.jpg' },
     { price: 1350000, name: 'Sol Verde', style: 'Halo', metal: 'Plata 925 · piedra verde con halo de puntas', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-sol-verde.jpg' },
-    { price: 1190000, name: 'Esmeralda Asimétrico', style: 'Pavé', metal: 'Plata 925 · esmeralda, pavé y banda calada', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-asimetrico.jpg' },
-    { price: 1290000, name: 'Esmeralda entrelazado', style: 'Pavé', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
-    { price: 1590000, name: 'Esmeralda cinco piedras', style: 'Cinco piedras', metal: 'Plata 925 y esmeralda', cat: 'Esmeraldas', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
-    { price: 2890000, name: 'Solitario clásico', style: 'Solitario', metal: 'Oro blanco 18k', img: 'assets/img/anillo-solitario-clasico.jpg' },
-    { price: 2450000, name: 'Argollas de matrimonio', style: 'Argollas', metal: 'Oro 18k', img: 'assets/img/argollas-matrimonio.jpg' }
+    { price: 1190000, name: 'Esmeralda Asimétrico', style: 'Pavé', metal: 'Plata 925 · esmeralda, pavé y banda calada', cat: 'Esmeraldas', img: 'assets/img/tienda/anillo-esmeralda-asimetrico.jpg' }
   ];
   var RING_CATS = ['Todos', 'Esmeraldas', 'Solitario', 'Halo', 'Pavé', 'Tres piedras', 'Vintage', 'Argollas'];
   var PRODUCTS = [
@@ -310,13 +306,7 @@ header nav{display:none!important}
     { price: 1790000, name: 'Aretes Gota Esmeralda', material: 'Plata 925 · esmeraldas con halo', cat: 'Aretes', img: 'assets/img/tienda/aretes-gota-esmeralda.jpg' },
     { price: 1150000, name: 'Topos Rojo Clásico', material: 'Plata 925 · piedras rojas', cat: 'Aretes', img: 'assets/img/tienda/topos-rojo-clasico.jpg' },
     { price: 1290000, name: 'Collar Halo Brillante', material: 'Plata 925 · piedra blanca con halo', cat: 'Collares', img: 'assets/img/tienda/collar-halo-brillante.jpg' },
-    { price: 1390000, name: 'Collar Gota Azul', material: 'Plata 925 · piedra azul talla gota con halo', cat: 'Collares', img: 'assets/img/tienda/collar-gota-azul.jpg' },
-    { price: 1290000, name: 'Anillo esmeralda entrelazado', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-entrelazado.jpg' },
-    { price: 1190000, name: 'Cadena fina', material: 'Oro 18k', cat: 'Collares', img: 'assets/img/collar-cadena-fina.jpg' },
-    { price: 1350000, name: 'Aretes medio aro pavé', material: 'Oro rosado y piedras blancas', cat: 'Aretes', img: 'assets/img/aretes-medio-aro-pave.jpg' },
-    { price: 1590000, name: 'Anillo esmeralda cinco piedras', material: 'Plata 925 y esmeralda', cat: 'Anillos', img: 'assets/img/anillo-esmeralda-cinco-piedras.jpg' },
-    { price: 1050000, name: 'Brazalete abierto', material: 'Dorado pulido', cat: 'Pulseras', img: 'assets/img/pulsera-brazalete-abierto.jpg' },
-    { price: 2450000, name: 'Argollas de matrimonio', material: 'Oro 18k', cat: 'Anillos', img: 'assets/img/argollas-matrimonio.jpg' }
+    { price: 1390000, name: 'Collar Gota Azul', material: 'Plata 925 · piedra azul talla gota con halo', cat: 'Collares', img: 'assets/img/tienda/collar-gota-azul.jpg' }
   ];
   var OBJECTS = [
     { name: 'Caballo tallado en roca de esmeralda', desc: 'Talla a mano en roca, con cristales de esmeralda y pirita a la vista.', img: 'assets/img/objeto-caballo-esmeralda.jpg' },
@@ -324,10 +314,10 @@ header nav{display:none!important}
     { name: 'Esmeralda en bruto', desc: 'Piedras sin tallar, tal como salen de la roca. Ideales para colección.' },
     { name: 'Tallas por encargo', desc: 'Figuras en roca de esmeralda hechas a tu gusto: animales, esferas y más.' }
   ];
-  var CATS = ['Todo', 'Anillos', 'Collares', 'Aretes', 'Pulseras'];
+  var CATS = ['Todo', 'Anillos', 'Aretes', 'Collares'];
   var SOON = '<img src="assets/img/simbolo-oro-s.svg" alt=""><span>Foto próximamente</span>';
   var CAT_PICS = {};
-  var COVERS = { Anillos: 'assets/img/tienda/anillo-esmeralda-oval.jpg', Collares: 'assets/img/tienda/collar-gota-azul.jpg', Pulseras: 'assets/img/pulsera-brazalete-abierto.jpg', Aretes: 'assets/img/tienda/aretes-gota-esmeralda.jpg' };
+  var COVERS = { Anillos: 'assets/img/tienda/anillo-esmeralda-oval.jpg', Collares: 'assets/img/tienda/collar-gota-azul.jpg', Aretes: 'assets/img/tienda/aretes-gota-esmeralda.jpg' };
   var state = { ring: 'Todos', cat: 'Todo' };
 
   function wa(name, price) { var t = 'Hola LOPA, me interesa: ' + name + (price ? ' (' + money(price) + ')' : '') + '. ' + (price ? '¿Está disponible?' : '¿Me das precio y disponibilidad?'); return window.lopaWaLink ? window.lopaWaLink(t) : 'https://wa.me/?text=' + encodeURIComponent(t); }
@@ -356,7 +346,7 @@ header nav{display:none!important}
         '<p class="meta" style="line-height:1.6">' + esc(o.desc) + '</p>' + (o.credit ? '<p class="meta" style="margin-top:-4px;font-size:11px;opacity:.75">' + esc(o.credit) + '</p>' : '') +
         '<a href="' + wa(o.name) + '" target="_blank" rel="noopener" class="btn-line" style="margin-top:4px">Consultar</a></article>';
     }).join('');
-    document.getElementById('collections').innerHTML = ['Collares', 'Pulseras', 'Anillos', 'Aretes'].map(function (n) {
+    document.getElementById('collections').innerHTML = ['Anillos', 'Aretes', 'Collares'].map(function (n) {
       var src = CAT_PICS[n] || COVERS[n]; var pic = src ? '<img src="' + src + '" alt="" loading="lazy"' + (n === 'Pulseras' ? ' class="full"' : '') + '>' : '<span class="cat-soon">' + SOON + '</span>';
       return '<a href="#destacados" data-cat="' + n + '" class="cat-card"><span class="cat-pic">' + pic + '</span><span class="cat-name">' + n + '</span><span class="cat-go">VER COLECCIÓN →</span></a>';
     }).join('');
